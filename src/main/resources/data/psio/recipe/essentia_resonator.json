@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "psio:essentia_resonator"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ignis"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "key": {
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "d": {
+      "tag": "psi:psidust"
+    },
+    "b": {
+      "tag": "c:plates/brass"
+    },
+    "c": {
+      "item": "thaumaturge:centrifuge"
+    }
+  },
+  "pattern": [
+    "idi",
+    "bcb",
+    "idi"
+  ],
+  "research": {
+    "entry": "thaumaturge:centrifuge"
+  },
+  "result": {
+    "count": 1,
+    "id": "psio:essentia_resonator"
+  },
+  "vis": 20
+}

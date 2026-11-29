@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "psio:connected",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "psio:block/psi_glass",
+    "0": "psio:block/psi_glass",
+    "1": "psio:block/psi_glass_ctm_1",
+    "2": "psio:block/psi_glass_ctm_2",
+    "3": "psio:block/psi_glass_ctm_3",
+    "4": "psio:block/psi_glass_ctm_4"
+  }
+}

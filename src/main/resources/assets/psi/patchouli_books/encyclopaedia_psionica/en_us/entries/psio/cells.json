@@ -1,0 +1,46 @@
+{
+  "name": "psio.book.entry.cells",
+  "category": "psi:psio",
+  "icon": "psio:psi_cell_t2",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "psio.book.cells.0"
+    },
+    {
+      "type": "crafting",
+      "recipe": "psio:psi_glass",
+      "text": "psio.book.cells.1",
+      "recipe2": "psio:psi_glass_iron"
+    },
+    {
+      "type": "crafting",
+      "recipe": "psio:psi_cell_t1",
+      "text": "psio.book.cells.2",
+      "recipe2": "psio:psi_cell_t1_iron"
+    },
+    {
+      "type": "crafting",
+      "recipe": "psio:psi_cell_t2",
+      "text": "psio.book.cells.3",
+      "recipe2": "psio:psi_cell_t3"
+    },
+    {
+      "type": "crafting",
+      "recipe": "psio:psi_cell_t4",
+      "text": "psio.book.cells.4"
+    },
+    {
+      "type": "text",
+      "text": "psio.book.cells.5",
+      "title": "psio.book.cells.5.title"
+    },
+    {
+      "type": "crafting",
+      "recipe": "psio:psi_hypostim",
+      "text": "psio.book.cells.6",
+      "recipe2": "psio:psi_hypostim_iron"
+    }
+  ]
+}

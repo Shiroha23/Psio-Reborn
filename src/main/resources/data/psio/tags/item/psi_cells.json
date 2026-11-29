@@ -1,0 +1,10 @@
+{
+  "values": [
+    "psio:psi_cell_t1",
+    "psio:psi_cell_t2",
+    "psio:psi_cell_t3",
+    "psio:psi_cell_t4",
+    "psio:creative_cell",
+    "psio:psi_hypostim"
+  ]
+}

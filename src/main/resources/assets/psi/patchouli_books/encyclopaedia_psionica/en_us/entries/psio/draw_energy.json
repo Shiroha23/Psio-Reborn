@@ -1,0 +1,17 @@
+{
+  "name": "psio.book.entry.draw_energy",
+  "category": "psi:psio",
+  "icon": "psio:creative_cell",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "text",
+      "text": "psio.book.draw_energy.0"
+    },
+    {
+      "type": "text",
+      "text": "psio.book.draw_energy.1",
+      "title": "psio.book.draw_energy.1.title"
+    }
+  ]
+}

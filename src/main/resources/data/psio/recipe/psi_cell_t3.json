@@ -1,0 +1,30 @@
+{
+  "type": "psio:cell_upgrade",
+  "category": "misc",
+  "pattern": [
+    "faf",
+    "gxg",
+    "fbf"
+  ],
+  "key": {
+    "f": {
+      "tag": "c:ingots/psimetal"
+    },
+    "a": {
+      "item": "minecraft:ghast_tear"
+    },
+    "b": {
+      "tag": "c:dusts/glowstone"
+    },
+    "g": {
+      "tag": "c:gems/psigem"
+    },
+    "x": {
+      "item": "psio:psi_cell_t2"
+    }
+  },
+  "result": {
+    "id": "psio:psi_cell_t3",
+    "count": 1
+  }
+}

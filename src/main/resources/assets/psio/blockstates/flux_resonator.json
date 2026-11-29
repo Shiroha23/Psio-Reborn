@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "psio:block/flux_resonator"
+    }
+  }
+}

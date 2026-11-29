@@ -1,0 +1,8 @@
+{
+  "draw_psi": {
+    "subtitle": "subtitles.psio.draw_psi",
+    "sounds": [
+      "psio:draw_psi"
+    ]
+  }
+}

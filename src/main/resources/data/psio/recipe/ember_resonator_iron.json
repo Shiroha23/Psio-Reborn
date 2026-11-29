@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "embers"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "psio:ember_resonator"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:ingots/silver"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "sds",
+    "beb"
+  ],
+  "key": {
+    "c": {
+      "tag": "c:plates/copper"
+    },
+    "s": {
+      "tag": "c:ingots/iron"
+    },
+    "d": {
+      "tag": "psi:psidust"
+    },
+    "b": {
+      "item": "embers:caminite_bricks"
+    },
+    "e": {
+      "item": "embers:ember_crystal"
+    }
+  },
+  "result": {
+    "id": "psio:ember_resonator",
+    "count": 1
+  }
+}

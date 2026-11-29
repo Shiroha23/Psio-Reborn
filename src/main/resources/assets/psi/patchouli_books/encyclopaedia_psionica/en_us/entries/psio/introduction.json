@@ -1,0 +1,17 @@
+{
+  "name": "psio.book.entry.introduction",
+  "category": "psi:psio",
+  "icon": "psio:psi_hypostim",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "psio.book.introduction.0"
+    },
+    {
+      "type": "text",
+      "text": "psio.book.introduction.1",
+      "title": "psio.book.introduction.1.title"
+    }
+  ]
+}

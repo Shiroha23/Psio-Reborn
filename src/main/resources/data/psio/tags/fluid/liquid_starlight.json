@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "astralsorcery:liquid_starlight",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:liquid_starlight_flowing",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "fgf",
+    "mgm",
+    "fgf"
+  ],
+  "key": {
+    "f": {
+      "tag": "c:ingots/silver"
+    },
+    "m": {
+      "tag": "c:gems/psigem"
+    },
+    "g": {
+      "item": "psio:psi_glass"
+    }
+  },
+  "result": {
+    "id": "psio:psi_cell_t1",
+    "count": 1
+  }
+}

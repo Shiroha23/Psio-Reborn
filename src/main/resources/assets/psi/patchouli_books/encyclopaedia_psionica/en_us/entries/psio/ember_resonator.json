@@ -1,0 +1,19 @@
+{
+  "name": "psio.book.entry.ember_resonator",
+  "category": "psi:psio",
+  "icon": "psio:ember_resonator",
+  "sortnum": 12,
+  "flag": "mod:embers",
+  "pages": [
+    {
+      "type": "text",
+      "text": "psio.book.ember_resonator.0"
+    },
+    {
+      "type": "crafting",
+      "recipe": "psio:ember_resonator",
+      "text": "psio.book.ember_resonator.1",
+      "recipe2": "psio:ember_resonator_iron"
+    }
+  ]
+}

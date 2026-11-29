@@ -1,0 +1,66 @@
+# Psio Reborn
+
+A Minecraft **1.21.1 NeoForge** port of [Psio](https://www.curseforge.com/minecraft/mc-mods/psio) by phantamanta44, an add-on for Vazkii's [Psi](https://github.com/VazkiiMods/Psi).
+
+> "Nerfs Vazkii's Psi into the ground."
+
+PSI no longer regenerates by itself. Every point of PSI regeneration, including recharging a CAD's battery, is paid for with charge drawn from **PSI cells** carried in your inventory (or in Curios charm slots). Rechargeable cells are used before single-use stimulators.
+
+## Features
+
+| Content | Description |
+|---|---|
+| PSI Cell (4 tiers) | Rechargeable cells: 80k / 240k / 720k / 2.56M PSI. Upgrading a cell keeps its stored charge. |
+| PSI Stimulator | Single-use cell (25k PSI). Destroyed when empty. |
+| Star of PSI | Creative-only infinite cell. |
+| Psi Glass | Crafting material, with connected textures. |
+| Flux Resonator | Turns Forge Energy into PSI (32 FE = 1 PSI) and charges the cell in its slot. Its GUI shows the spinning spell circle of the original. |
+| Trick: Draw Energy | Spell piece. Pulls PSI out of a PSI-storing block and sends it to the caster as a homing flare. |
+| XP conversion | 75% of XP from picked-up orbs is turned into PSI while your PSI bar is not full (other XP sources are left alone). |
+| Unlock on join | All Psi spell piece groups are unlocked when a player joins (configurable). |
+
+Silver recipes fall back to iron when no mod provides silver ingots. If Mekanism is installed, the Flux Resonator uses a Mekanism recipe.
+
+### Integrations
+
+- **Curios** (optional): cells can go in the `charm` slot and still power regeneration.
+- **Jade** / **The One Probe** (optional): show the PSI buffer of Psio machines.
+- **Patchouli**: a "Psio" category is added to Psi's Encyclopaedia Psionica (English and Simplified Chinese).
+- **JEI**: recipes show up automatically.
+
+### Magic-mod generators
+
+Each one appears only when its mod is installed:
+
+| Generator | Mod | Source | Default rate | How it is fed |
+|---|---|---|---|---|
+| Sanguine Psiogenesis Device | [Neo Vitae](https://www.curseforge.com/minecraft/mc-mods/neovitae) | Essentia Vitae | 1 EV = 10 PSI | Pipes/buckets, or a bound Orb of Vitae in its orb slot |
+| Cold Light Projector | [Astral Sorcery](https://www.curseforge.com/minecraft/mc-mods/astral-sorcery) | Liquid starlight | 1 mB = 5 PSI | Pipes/buckets, or nearby chalices (crafted on the starlight altar) |
+| Psionic Induction Cage | [Embers Re-Ignited](https://www.curseforge.com/minecraft/mc-mods/embers-re-ignited) | Ember | 16 ember = 25 PSI | Ember Emitter |
+| Potentia Inverter | [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) | Potentia essentia | 1 essentia = 200 PSI | Essentia tubes, or a jar directly beneath it (crafted on the arcane workbench) |
+
+Pipes and hoppers can insert cells into any generator, but only take out cells that are full. The Cold Light Projector and the Psionic Induction Cage hold their cell on top and show it floating above a spinning spell circle; the other two use a GUI. Psio only talks to these mods through their APIs at runtime and ships none of their code.
+
+The original's Botania mana pedestal is not ported, because Botania for 1.21.1 only has snapshot builds so far. `PsiChargerBlockEntity` and `GeneratorRegistrar` make a new generator a single small class.
+
+## Configuration
+
+- `saves/<world>/serverconfig/psio-server.toml` (synced to clients, no restart needed): cell capacities, stimulator capacity, XP conversion, Draw Energy cost/potency factors, each generator's conversion ratio/buffer/rate, whether CAD batteries cost cells to recharge, whether creative players regenerate freely, and unlock-on-join (no effect with Psi 1.21.1-109, which already unlocks every piece).
+- `config/psio-startup.toml` (restart needed, must match between server and clients): turn Trick: Draw Energy or any generator off entirely.
+
+## Building
+
+Requires JDK 21.
+
+```
+./gradlew build                          # jar in build/libs
+./gradlew runClient                      # dev client with every integration loaded
+./gradlew runGameTestServer              # headless automated tests (src/main/java/.../gametest)
+./gradlew runGameTestServer -PnoCompat   # same, with only Psi + Patchouli (no integration mods)
+./gradlew runVisualTest                  # screenshots every machine, GUI and book page to run/screenshots/psio_*.png
+                                         # (needs a world at run/saves/psio_visual_test; it is modified)
+```
+
+## License
+
+The original Psio is © 2019 E. Geng under an MIT-style license with the extra clause "The Software shall be used for Good, not Evil" (see `LICENSE.md`). Textures, the sound and the block models are taken from the original mod under that license. This port is distributed under the same terms.

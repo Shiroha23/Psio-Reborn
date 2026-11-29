@@ -1,0 +1,25 @@
+{
+  "name": "psio.book.entry.flux_resonator",
+  "category": "psi:psio",
+  "icon": "psio:flux_resonator",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "psio.book.flux_resonator.0"
+    },
+    {
+      "type": "crafting",
+      "recipe": "psio:flux_resonator_iron",
+      "text": "psio.book.flux_resonator.1",
+      "recipe2": "psio:flux_resonator",
+      "flag": "!mod:mekanism"
+    },
+    {
+      "type": "crafting",
+      "recipe": "psio:flux_resonator_mekanism",
+      "text": "psio.book.flux_resonator.2",
+      "flag": "mod:mekanism"
+    }
+  ]
+}

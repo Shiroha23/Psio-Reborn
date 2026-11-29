@@ -1,0 +1,159 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = "${minecraft_version}-${mod_version}"
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    // Psi, Patchouli, JEI
+    maven { url = 'https://maven.blamejared.com/' }
+    // Curios
+    maven { url = 'https://maven.theillusivec4.top/' }
+    // The One Probe
+    maven { url = 'https://maven.k-4u.nl/' }
+    // Neo Vitae, Astral Sorcery, Embers Re-Ignited, Thaumaturge (via CurseForge)
+    exclusiveContent {
+        forRepository { maven { url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+    // Jade
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        // Joins run/saves/psio_visual_test, builds a showcase, screenshots every GUI and book page, then quits.
+        visualTest {
+            client()
+            programArguments.addAll '--quickPlaySingleplayer', 'psio_visual_test'
+            systemProperty 'psio.visualTest', 'true'
+        }
+        // Runs every @GameTest in the "psio" namespace headlessly, then exits (non-zero on failure).
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // Required: Psi (and its own dependency Patchouli)
+    implementation "vazkii.psi:psi:${psi_version}"
+    localRuntime "vazkii.patchouli:Patchouli:${patchouli_version}"
+    compileOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
+
+    // ---- Optional integrations ----
+    // All of them are compile-only for the mod itself (never bundled, never required). Dev runs load them all by
+    // default; pass -PnoCompat to run with none of them (e.g. to test the mod on its own).
+    def compat = !project.hasProperty('noCompat')
+
+    // Curios: PSI cells in charm slots
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    if (compat) localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+
+    // Jade / The One Probe: PSI buffer tooltip
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    compileOnly "mcjty.theoneprobe:theoneprobe:${top_version}"
+    if (compat) {
+        localRuntime "maven.modrinth:jade:${jade_version}"
+        localRuntime "mcjty.theoneprobe:theoneprobe:${top_version}"
+    }
+
+    // Magic mods: each powers one Psio generator
+    compileOnly "curse.maven:neovitae-1404763:${neovitae_file}"
+    compileOnly "curse.maven:astral-sorcery-241721:${astral_file}"
+    compileOnly "curse.maven:embers-re-ignited-1579725:${embers_file}"
+    compileOnly "curse.maven:thaumaturge-1628024:${thaumaturge_file}"
+    if (compat) {
+        localRuntime "curse.maven:neovitae-1404763:${neovitae_file}"
+        localRuntime "maven.modrinth:geckolib:${geckolib_version}"
+        localRuntime "maven.modrinth:modonomicon:${modonomicon_version}"
+        localRuntime "curse.maven:astral-sorcery-241721:${astral_file}"
+        localRuntime "curse.maven:observerlib-316833:${observerlib_file}"
+        localRuntime "curse.maven:embers-re-ignited-1579725:${embers_file}"
+        localRuntime "curse.maven:thaumaturge-1628024:${thaumaturge_file}"
+        localRuntime "maven.modrinth:lithostitched:${lithostitched_version}"
+    }
+
+    // Mekanism: switches the Flux Resonator to its Mekanism recipe (recipe data only, no code)
+    if (compat) localRuntime "maven.modrinth:mekanism:${mekanism_version}"
+
+    // Runtime convenience only
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

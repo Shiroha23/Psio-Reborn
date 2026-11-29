@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:ingots/silver"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ngn",
+    "gdg",
+    "ngn"
+  ],
+  "key": {
+    "n": {
+      "tag": "c:nuggets/iron"
+    },
+    "g": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "d": {
+      "tag": "psi:psidust"
+    }
+  },
+  "result": {
+    "id": "psio:psi_glass",
+    "count": 4
+  }
+}

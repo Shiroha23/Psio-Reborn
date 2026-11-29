@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "psio:flux_resonator"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aca",
+    "dsd",
+    "aca"
+  ],
+  "key": {
+    "a": {
+      "item": "mekanism:alloy_reinforced"
+    },
+    "c": {
+      "item": "mekanism:elite_control_circuit"
+    },
+    "d": {
+      "tag": "psi:psidust"
+    },
+    "s": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "result": {
+    "id": "psio:flux_resonator",
+    "count": 1
+  }
+}

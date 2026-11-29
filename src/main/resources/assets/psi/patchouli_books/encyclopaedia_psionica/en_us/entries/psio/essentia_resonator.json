@@ -1,0 +1,18 @@
+{
+  "name": "psio.book.entry.essentia_resonator",
+  "category": "psi:psio",
+  "icon": "psio:essentia_resonator",
+  "sortnum": 13,
+  "flag": "mod:thaumaturge",
+  "pages": [
+    {
+      "type": "text",
+      "text": "psio.book.essentia_resonator.0"
+    },
+    {
+      "type": "spotlight",
+      "item": "psio:essentia_resonator",
+      "text": "psio.book.essentia_resonator.1"
+    }
+  ]
+}

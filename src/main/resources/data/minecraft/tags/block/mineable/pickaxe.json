@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "psio:flux_resonator",
+      "required": false
+    },
+    {
+      "id": "psio:blood_resonator",
+      "required": false
+    },
+    {
+      "id": "psio:starlight_resonator",
+      "required": false
+    },
+    {
+      "id": "psio:ember_resonator",
+      "required": false
+    },
+    {
+      "id": "psio:essentia_resonator",
+      "required": false
+    }
+  ]
+}
