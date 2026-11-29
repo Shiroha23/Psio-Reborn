@@ -8,6 +8,10 @@ import com.psioreborn.psio.item.CellTier;
 import com.psioreborn.psio.registry.PsioBlocks;
 import com.psioreborn.psio.registry.PsioItems;
 import net.minecraft.client.Minecraft;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.BackupConfirmScreen;
@@ -40,8 +44,10 @@ import java.util.function.Consumer;
 /**
  * Dev-only visual check ({@code gradlew runVisualTest}): joins a copy of a world, builds a showcase of every Psio
  * block, opens each GUI and book page, saves screenshots to run/screenshots/psio_*.png, then quits.
- * Only active when the {@code psio.visualTest} system property is set.
+ * Only active when the {@code psio.visualTest} system property is set. Lives in the gametest source set, so it is
+ * never part of the released jar.
  */
+@EventBusSubscriber(modid = Psio.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class VisualTestHarness {
 
     private record Step(int tick, Consumer<Minecraft> action) {
@@ -51,7 +57,8 @@ public final class VisualTestHarness {
     private int tick = -1;
     private BlockPos base = BlockPos.ZERO;
 
-    public static void installIfRequested() {
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
         if (Boolean.getBoolean("psio.visualTest")) {
             Psio.LOGGER.info("[visual test] enabled");
             VisualTestHarness harness = new VisualTestHarness();

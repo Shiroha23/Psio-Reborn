@@ -57,11 +57,13 @@ Requires JDK 21.
 ```
 ./gradlew build                          # jar in build/libs
 ./gradlew runClient                      # dev client with every integration loaded
-./gradlew runGameTestServer              # headless automated tests (src/main/java/.../gametest)
+./gradlew runGameTestServer              # headless automated tests (src/gametest)
 ./gradlew runGameTestServer -PnoCompat   # same, with only Psi + Patchouli (no integration mods)
 ./gradlew runVisualTest                  # screenshots every machine, GUI and book page to run/screenshots/psio_*.png
                                          # (needs a world at run/saves/psio_visual_test; it is modified)
 ```
+
+Tests live in their own source set, `src/gametest` (GameTests, their structures and the visual-test harness). Dev runs load it; the released jar only contains `src/main`.
 
 ## License
 

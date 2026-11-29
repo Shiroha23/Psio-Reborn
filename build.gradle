@@ -36,8 +36,26 @@ repositories {
     }
 }
 
+// Tests (GameTests, the visual-test harness and their structures) live in their own source set: dev runs load it,
+// but the released jar only contains src/main.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    gametestImplementation.extendsFrom implementation
+    gametestCompileOnly.extendsFrom compileOnly   // tests touch the optional mods' classes
+    gametestRuntimeClasspath.extendsFrom runtimeClasspath
+}
+
 neoForge {
     version = project.neo_version
+
+    // without this the gametest source set cannot see net.minecraft.* at all
+    addModdingDependenciesTo(sourceSets.gametest)
 
     parchment {
         mappingsVersion = project.parchment_mappings_version
@@ -47,20 +65,24 @@ neoForge {
     runs {
         client {
             client()
+            sourceSet = sourceSets.gametest
         }
         server {
             server()
+            sourceSet = sourceSets.gametest
             programArgument '--nogui'
         }
         // Joins run/saves/psio_visual_test, builds a showcase, screenshots every GUI and book page, then quits.
         visualTest {
             client()
+            sourceSet = sourceSets.gametest
             programArguments.addAll '--quickPlaySingleplayer', 'psio_visual_test'
             systemProperty 'psio.visualTest', 'true'
         }
         // Runs every @GameTest in the "psio" namespace headlessly, then exits (non-zero on failure).
         gameTestServer {
             type = "gameTestServer"
+            sourceSet = sourceSets.gametest
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
         configureEach {
@@ -72,6 +94,7 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
         }
     }
 }

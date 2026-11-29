@@ -33,7 +33,6 @@ public final class PsioClient {
 
     public PsioClient(IEventBus modBus) {
         SPELL_PIECE_MATERIALS.register(modBus);
-        VisualTestHarness.installIfRequested();
         modBus.addListener(PsioClient::registerScreens);
         modBus.addListener(PsioClient::registerRenderers);
         modBus.addListener(PsioClient::registerModelLoaders);
