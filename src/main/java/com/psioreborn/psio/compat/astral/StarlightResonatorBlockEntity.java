@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import vazkii.psi.common.Psi;
+import com.psioreborn.psio.client.PsiFx;
 
 import java.util.List;
 
@@ -68,7 +68,7 @@ public class StarlightResonatorBlockEntity extends FluidChargerBlockEntity {
             return;
         }
         float frac = psi / (float) Math.max(1, getPsiCapacity());
-        Psi.proxy.wispFX(level,
+        PsiFx.wisp(level,
                 worldPosition.getX() + 0.5D + level.random.nextGaussian() * 0.05D,
                 worldPosition.getY() + 0.1D,
                 worldPosition.getZ() + 0.5D + level.random.nextGaussian() * 0.05D,

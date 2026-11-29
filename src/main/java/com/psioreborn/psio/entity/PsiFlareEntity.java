@@ -17,7 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import vazkii.psi.common.Psi;
+import com.psioreborn.psio.client.PsiFx;
 
 /**
  * A ball of PSI energy that homes in on a player and gives them its energy on contact.
@@ -120,7 +120,7 @@ public class PsiFlareEntity extends Entity {
 
         if (level().isClientSide()) {
             for (int i = 0; i < 2; i++) {
-                Psi.proxy.sparkleFX(level(), getX(), getY(), getZ(), 0.3F, 0.4F, 0.9F,
+                PsiFx.sparkle(level(), getX(), getY(), getZ(), 0.3F, 0.4F, 0.9F,
                         (float) (random.nextGaussian() * 0.01D), (float) (random.nextGaussian() * 0.01D),
                         (float) (random.nextGaussian() * 0.01D), 4F * Mth.clamp(getEnergy() / 20000F, 0.5F, 1.5F), 6);
             }

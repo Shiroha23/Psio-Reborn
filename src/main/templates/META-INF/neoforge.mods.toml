@@ -14,7 +14,8 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[${neo_version},)"
+    # same minimum as Psi 1.21.1-110; the dev environment may use a newer build
+    versionRange="[21.1.207,)"
     ordering="NONE"
     side="BOTH"
 
@@ -28,7 +29,8 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="psi"
     type="required"
-    versionRange="[1.21.1-105,)"
+    # Psi 1.21.1-110 changed its event bus and spell piece registry; older Psi versions are not compatible
+    versionRange="[1.21.1-110,)"
     ordering="AFTER"
     side="BOTH"
 

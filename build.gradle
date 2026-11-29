@@ -82,7 +82,8 @@ configurations {
 
 dependencies {
     // Required: Psi (and its own dependency Patchouli)
-    implementation "vazkii.psi:psi:${psi_version}"
+    // Psi 1.21.1-110 is only published on Modrinth's maven (BlameJared's maven stops at 109)
+    implementation "maven.modrinth:psi:${psi_version}"
     localRuntime "vazkii.patchouli:Patchouli:${patchouli_version}"
     compileOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
 

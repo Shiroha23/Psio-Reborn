@@ -8,6 +8,7 @@ import com.psioreborn.psio.compat.embers.EmbersCompat;
 import com.psioreborn.psio.compat.neovitae.NeoVitaeCompat;
 import com.psioreborn.psio.compat.thaumaturge.ThaumaturgeCompat;
 import com.psioreborn.psio.compat.top.TopCompat;
+import com.psioreborn.psio.event.PsiCostHandler;
 import com.psioreborn.psio.item.CreativeCellItem;
 import com.psioreborn.psio.registry.PsioItems;
 import com.psioreborn.psio.registry.PsioRegistries;
@@ -33,6 +34,7 @@ public final class Psio {
         container.registerConfig(ModConfig.Type.STARTUP, PsioStartupConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, PsioConfig.SPEC);
         PsioRegistries.register(modBus);
+        PsiCostHandler.registerPsiEvents();
         modBus.addListener(Psio::registerCapabilities);
 
         // optional generators, one per magic mod

@@ -32,12 +32,13 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.cad.RegenPsiEvent;
+import vazkii.psi.api.event.PsiEvents;
+import vazkii.psi.common.core.handler.PlayerData;
 import vazkii.psi.common.core.handler.PlayerDataHandler;
 
 import java.util.List;
@@ -116,10 +117,10 @@ public final class PsioGameTests {
     }
 
     private static RegenPsiEvent fireRegen(Player player) {
-        PlayerDataHandler.PlayerData data = PlayerDataHandler.get(player);
+        PlayerData data = PlayerDataHandler.get(player);
         data.availablePsi = 0;
         data.regenCooldown = 0;
-        return NeoForge.EVENT_BUS.post(new RegenPsiEvent(player, data, ItemStack.EMPTY));
+        return PsiEvents.post(new RegenPsiEvent(player, data, ItemStack.EMPTY));
     }
 
     @GameTest(template = EMPTY)
@@ -305,6 +306,21 @@ public final class PsioGameTests {
         h.succeed();
     }
 
+    /** Psi 1.21.1-110 locks pieces behind group advancements; Psio's piece belongs to no group and must stay usable. */
+    @GameTest(template = EMPTY)
+    public static void spellPieceAvailableToSurvivalPlayers(GameTestHelper h) {
+        if (!PsioStartupConfig.ENABLE_DRAW_ENERGY.get()) {
+            h.succeed(); // content disabled in psio-startup.toml
+            return;
+        }
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        var registries = h.getLevel().registryAccess();
+        ResourceLocation piece = Psio.id("trick_draw_energy");
+        h.assertTrue(PsiAPI.isPieceEnabled(registries, piece), "piece enabled");
+        h.assertFalse(PsiAPI.isPieceLocked(player, registries, piece), "piece must not be locked");
+        h.succeed();
+    }
+
     @GameTest(template = EMPTY)
     public static void spellPieceRegistered(GameTestHelper h) {
         if (!PsioStartupConfig.ENABLE_DRAW_ENERGY.get()) {
@@ -326,7 +342,7 @@ public final class PsioGameTests {
     @GameTest(template = EMPTY)
     public static void xpOrbConvertsToPsi(GameTestHelper h) {
         ServerPlayer player = detachedPlayer(h);
-        PlayerDataHandler.PlayerData data = PlayerDataHandler.get(player);
+        PlayerData data = PlayerDataHandler.get(player);
         data.availablePsi = 0;
         int xpBefore = player.totalExperience;
 
@@ -343,7 +359,7 @@ public final class PsioGameTests {
     @GameTest(template = EMPTY)
     public static void commandXpIsNotConverted(GameTestHelper h) {
         ServerPlayer player = detachedPlayer(h);
-        PlayerDataHandler.PlayerData data = PlayerDataHandler.get(player);
+        PlayerData data = PlayerDataHandler.get(player);
         data.availablePsi = 0;
         int xpBefore = player.totalExperience;
         player.giveExperiencePoints(10);

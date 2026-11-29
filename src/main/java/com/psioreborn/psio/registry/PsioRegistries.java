@@ -22,7 +22,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import vazkii.psi.api.PsiAPI;
-import vazkii.psi.api.spell.SpellPiece;
+import vazkii.psi.api.spell.SpellPieceType;
 
 /**
  * Everything that is not an item, block or data component.
@@ -41,7 +41,7 @@ public final class PsioRegistries {
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, Psio.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Psio.MOD_ID);
-    public static final DeferredRegister<Class<? extends SpellPiece>> SPELL_PIECES =
+    public static final DeferredRegister<SpellPieceType> SPELL_PIECES =
             DeferredRegister.create(PsiAPI.SPELL_PIECE_REGISTRY_TYPE_KEY, Psio.MOD_ID);
 
     // ---- block entities ----
@@ -77,8 +77,8 @@ public final class PsioRegistries {
             RECIPE_SERIALIZERS.register("cell_upgrade", CellUpgradeRecipe.Serializer::new);
 
     // ---- spell pieces ----
-    public static final DeferredHolder<Class<? extends SpellPiece>, Class<PieceTrickDrawEnergy>> TRICK_DRAW_ENERGY =
-            SPELL_PIECES.register(PieceTrickDrawEnergy.NAME, () -> PieceTrickDrawEnergy.class);
+    public static final DeferredHolder<SpellPieceType, SpellPieceType> TRICK_DRAW_ENERGY =
+            SPELL_PIECES.register(PieceTrickDrawEnergy.NAME, () -> SpellPieceType.ofClass(PieceTrickDrawEnergy.class));
 
     // ---- creative tab ----
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()

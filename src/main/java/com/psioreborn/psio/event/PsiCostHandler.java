@@ -14,6 +14,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.cad.RegenPsiEvent;
+import vazkii.psi.api.event.PsiEvents;
+import vazkii.psi.common.core.handler.PlayerData;
 import vazkii.psi.common.core.handler.PlayerDataHandler;
 
 import java.lang.ref.WeakReference;
@@ -28,7 +30,11 @@ public final class PsiCostHandler {
     /** Cooldown applied when the player has no charge left, so we do not scan the inventory every tick. */
     private static final int EMPTY_COOLDOWN = 20;
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    /** Psi 1.21.1-110 posts its events on its own bus ({@link PsiEvents}), not NeoForge's. */
+    public static void registerPsiEvents() {
+        PsiEvents.register(RegenPsiEvent.class, PsiCostHandler::onPsiRegen);
+    }
+
     public static void onPsiRegen(RegenPsiEvent event) {
         Player player = event.getPlayer();
         if (player.isCreative() && PsioConfig.get(PsioConfig.CREATIVE_FREE_REGEN)) {
@@ -117,10 +123,13 @@ public final class PsiCostHandler {
         if (!(event.getEntity() instanceof ServerPlayer player) || !PsioConfig.UNLOCK_ALL_ON_JOIN.get()) {
             return;
         }
-        PlayerDataHandler.PlayerData data = PlayerDataHandler.get(player);
-        for (ResourceLocation group : PsiAPI.ADVANCEMENT_GROUP_REGISTRY.keySet()) {
-            data.unlockPieceGroup(group);
-        }
+        PlayerData data = PlayerDataHandler.get(player);
+        // piece groups are a datapack registry in Psi 1.21.1-110
+        player.registryAccess().registry(PsiAPI.SPELL_PIECE_GROUP_REGISTRY_KEY).ifPresent(groups -> {
+            for (ResourceLocation group : groups.keySet()) {
+                data.unlockPieceGroup(group);
+            }
+        });
     }
 
     private PsiCostHandler() {

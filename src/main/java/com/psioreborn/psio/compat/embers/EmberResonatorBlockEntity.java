@@ -14,7 +14,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import vazkii.psi.common.Psi;
+import com.psioreborn.psio.client.PsiFx;
 
 /**
  * Psionic Induction Cage: turns ember into PSI. Ember arrives as packets from an Ember Emitter (or anything else
@@ -97,7 +97,7 @@ public class EmberResonatorBlockEntity extends PsiChargerBlockEntity implements 
     }
 
     private void glow(RandomSource rand, double x, double y, double z, float r, float g, float b, float size) {
-        Psi.proxy.sparkleFX(level, x + rand.nextGaussian() * 0.075D, y, z + rand.nextGaussian() * 0.075D, r, g, b,
+        PsiFx.sparkle(level, x + rand.nextGaussian() * 0.075D, y, z + rand.nextGaussian() * 0.075D, r, g, b,
                 (float) rand.nextGaussian() * 0.0085F, 0.03F, (float) rand.nextGaussian() * 0.0085F, size, 24);
     }
 

@@ -2,6 +2,8 @@
 
 A Minecraft **1.21.1 NeoForge** port of [Psio](https://www.curseforge.com/minecraft/mc-mods/psio) by phantamanta44, an add-on for Vazkii's [Psi](https://github.com/VazkiiMods/Psi).
 
+**Requires:** NeoForge 21.1.207+ and Psi **1.21.1-110** or newer (Psi 1.21.1-110 changed its APIs; older Psi versions are not supported).
+
 > "Nerfs Vazkii's Psi into the ground."
 
 PSI no longer regenerates by itself. Every point of PSI regeneration, including recharging a CAD's battery, is paid for with charge drawn from **PSI cells** carried in your inventory (or in Curios charm slots). Rechargeable cells are used before single-use stimulators.
