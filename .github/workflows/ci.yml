@@ -19,12 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Build
         run: ./gradlew build
@@ -44,7 +44,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: jars
           path: build/libs/*.jar
@@ -56,12 +56,12 @@ jobs:
     env:
       LIBGL_ALWAYS_SOFTWARE: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Install a virtual display
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri
@@ -75,9 +75,16 @@ jobs:
 
       - name: Visual test
         if: ${{ !cancelled() }}
-        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runVisualTest
+        run: |
+          xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runVisualTest
+          # the harness must reach its end and take every screenshot (book pages are the last ones)
+          grep -q '\[visual test\] done' run/logs/latest.log || { echo "::error::visual test did not finish"; exit 1; }
+          shots=$(ls run/screenshots/psio_*.png 2>/dev/null | wc -l)
+          books=$(ls run/screenshots/psio_book_*.png 2>/dev/null | wc -l)
+          echo "screenshots: $shots (book pages: $books)"
+          [ "$books" -ge 11 ] || { echo "::error::expected 11 book-page screenshots, got $books"; exit 1; }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: client-test-results

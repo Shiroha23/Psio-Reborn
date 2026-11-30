@@ -13,6 +13,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.Difficulty;
@@ -145,7 +146,8 @@ public final class VisualTestHarness {
         // safety net: never leave a dev client hanging around
         if (++globalTicks > 20 * 180) {
             Psio.LOGGER.error("[visual test] timed out on screen {}", lastScreen);
-            mc.stop();
+            // exit non-zero so CI fails (a normal mc.stop() would exit with 0)
+            Runtime.getRuntime().halt(1);
             return;
         }
         String screen = mc.screen == null ? "none" : mc.screen.getClass().getName();
@@ -160,6 +162,10 @@ public final class VisualTestHarness {
         mc.options.pauseOnLostFocus = false;
         if (mc.screen instanceof net.minecraft.client.gui.screens.PauseScreen && mc.player != null) {
             mc.setScreen(null);
+        }
+        // a fresh game directory greets you with the accessibility onboarding screen first: dismiss it
+        if (mc.screen instanceof AccessibilityOnboardingScreen onboarding) {
+            onboarding.onClose();
         }
         // open (or create) the test world from the title screen, so no prepared save is needed (e.g. on CI)
         if (mc.screen instanceof TitleScreen && mc.level == null && !worldRequested) {
