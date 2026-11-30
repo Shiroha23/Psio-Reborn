@@ -50,10 +50,14 @@ public final class PsiCostHandler {
         if (wanted <= 0) {
             return;
         }
-        // Psi runs regeneration on both sides. The client only predicts; the server actually drains the cells
-        // and the changed item components are synced back down.
-        boolean simulate = player.level().isClientSide();
-        int drawn = CellInventory.drain(player, wanted, simulate);
+        // Psi runs regeneration on both sides. Only the server can know what the cells really hold (the client's
+        // copy lags a tick behind), and it sends the new PSI value to the client every tick it changes. So the
+        // client does not predict at all; predicting from stale cells made the PSI bar overshoot and snap back.
+        if (player.level().isClientSide()) {
+            event.removeRegen(event.getRegenRate());
+            return;
+        }
+        int drawn = CellInventory.drain(player, wanted, false);
         if (drawn >= wanted) {
             return; // fully paid for
         }

@@ -59,9 +59,12 @@ Requires JDK 21.
 ./gradlew runClient                      # dev client with every integration loaded
 ./gradlew runGameTestServer              # headless automated tests (src/gametest)
 ./gradlew runGameTestServer -PnoCompat   # same, with only Psi + Patchouli (no integration mods)
+bash scripts/mp-test.sh                  # multiplayer test: dedicated server + a client that joins it
 ./gradlew runVisualTest                  # screenshots every machine, GUI and book page to run/screenshots/psio_*.png
                                          # (needs a world at run/saves/psio_visual_test; it is modified)
 ```
+
+The multiplayer test checks, over a real connection, that PSI regeneration, cell charge, the server config, an in-world charger and a Draw Energy flare all reach the client correctly; results go to `run-mp-client/psio_mp_results.txt`. Its script writes `eula.txt` for the test server, which means accepting the [Minecraft EULA](https://aka.ms/MinecraftEULA).
 
 Tests live in their own source set, `src/gametest` (GameTests, their structures and the visual-test harness). Dev runs load it; the released jar only contains `src/main`.
 
