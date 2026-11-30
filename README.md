@@ -68,6 +68,13 @@ The multiplayer test checks, over a real connection, that PSI regeneration, cell
 
 Tests live in their own source set, `src/gametest` (GameTests, their structures and the visual-test harness). Dev runs load it; the released jar only contains `src/main`.
 
+## CI and releases
+
+- `.github/workflows/ci.yml` runs on every push to `main` and on pull requests. It builds the mod, runs the GameTests with and without the integration mods, and checks that no test code ended up in the jar. A second job runs the multiplayer test and the visual test under a virtual display, then uploads the results and screenshots as artifacts.
+- `.github/workflows/release.yml` runs when a tag `vX.Y.Z` is pushed. The tag must match `mod_version` in `gradle.properties`. It builds and tests the mod, then publishes a GitHub release with the jar, using `docs/release-notes/<tag>.md` as the notes when that file exists.
+
+To release: bump `mod_version`, write `docs/release-notes/vX.Y.Z.md`, commit, then `git tag -a vX.Y.Z -m "Psio Reborn X.Y.Z"` and `git push origin vX.Y.Z`.
+
 ## License
 
 The original Psio is © 2019 E. Geng under an MIT-style license with the extra clause "The Software shall be used for Good, not Evil" (see `LICENSE.md`). Textures, the sound and the block models are taken from the original mod under that license. This port is distributed under the same terms.

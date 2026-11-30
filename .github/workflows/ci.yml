@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and GameTests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew build
+
+      - name: GameTests (all integration mods loaded)
+        run: ./gradlew runGameTestServer
+
+      - name: GameTests (no integration mods)
+        run: ./gradlew runGameTestServer -PnoCompat
+
+      - name: No test code in the jar
+        run: |
+          jar=$(ls build/libs/*.jar | grep -v -- '-sources.jar')
+          echo "checking $jar"
+          if unzip -l "$jar" | grep -E 'gametest|mptest|VisualTest|structure/'; then
+            echo "::error::test code found in $jar"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jars
+          path: build/libs/*.jar
+
+  client-tests:
+    name: Multiplayer and visual tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install a virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri
+
+      - name: Compile tests
+        run: ./gradlew compileGametestJava
+
+      # writes eula.txt for its throwaway test server (accepting https://aka.ms/MinecraftEULA)
+      - name: Multiplayer test
+        run: xvfb-run -a -s "-screen 0 1280x720x24" scripts/mp-test.sh
+
+      - name: Visual test
+        if: ${{ !cancelled() }}
+        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runVisualTest
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: client-test-results
+          if-no-files-found: warn
+          path: |
+            run-mp-client/psio_mp_results.txt
+            run-mp-client/test-client.log
+            run-mp-server/test-server.log
+            run/screenshots/psio_*.png
+            run/logs/latest.log

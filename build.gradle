@@ -72,11 +72,11 @@ neoForge {
             sourceSet = sourceSets.gametest
             programArgument '--nogui'
         }
-        // Joins run/saves/psio_visual_test, builds a showcase, screenshots every GUI and book page, then quits.
+        // Opens run/saves/psio_visual_test (created as a flat world if missing), builds a showcase, screenshots every
+        // GUI and book page to run/screenshots/psio_*.png, then quits.
         visualTest {
             client()
             sourceSet = sourceSets.gametest
-            programArguments.addAll '--quickPlaySingleplayer', 'psio_visual_test'
             systemProperty 'psio.visualTest', 'true'
         }
         // Multiplayer test (scripts/mp-test.sh): a dedicated server and a client that connects to it.

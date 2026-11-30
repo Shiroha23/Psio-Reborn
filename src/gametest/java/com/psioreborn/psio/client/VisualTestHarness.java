@@ -13,6 +13,14 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.BackupConfirmScreen;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -109,6 +117,27 @@ public final class VisualTestHarness {
     }
 
     private int globalTicks;
+    private boolean worldRequested;
+    private static final String WORLD = "psio_visual_test";
+
+    private static void openOrCreateWorld(Minecraft mc) {
+        if (mc.getLevelSource().levelExists(WORLD)) {
+            Psio.LOGGER.info("[visual test] opening existing world {}", WORLD);
+            mc.createWorldOpenFlows().openWorld(WORLD, () -> mc.setScreen(new TitleScreen()));
+            return;
+        }
+        Psio.LOGGER.info("[visual test] creating flat world {}", WORLD);
+        GameRules rules = new GameRules();
+        rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
+        rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
+        rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
+        LevelSettings settings = new LevelSettings(WORLD, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, rules,
+                WorldDataConfiguration.DEFAULT);
+        mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(0L, false, false),
+                registries -> registries.registryOrThrow(Registries.WORLD_PRESET)
+                        .getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
+                new TitleScreen());
+    }
     private String lastScreen = "";
 
     private void onTick() {
@@ -132,7 +161,12 @@ public final class VisualTestHarness {
         if (mc.screen instanceof net.minecraft.client.gui.screens.PauseScreen && mc.player != null) {
             mc.setScreen(null);
         }
-        // the test world copy uses experimental settings: skip the "make a backup?" prompt
+        // open (or create) the test world from the title screen, so no prepared save is needed (e.g. on CI)
+        if (mc.screen instanceof TitleScreen && mc.level == null && !worldRequested) {
+            worldRequested = true;
+            openOrCreateWorld(mc);
+        }
+        // a world with experimental settings asks whether to make a backup first: skip that
         if (mc.screen instanceof BackupConfirmScreen confirm && globalTicks % 20 == 0) {
             for (var child : confirm.children()) {
                 if (child instanceof Button button && button.getMessage().getContents() instanceof TranslatableContents tc
