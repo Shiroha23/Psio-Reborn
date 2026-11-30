@@ -53,6 +53,8 @@ kill "$SERVER_PID" 2>/dev/null
 echo "---- results ----"
 cat "$CLIENT/psio_mp_results.txt" 2>/dev/null || echo "no results file (client did not finish)"
 echo "---- errors mentioning psio/psi ----"
-ERRORS=$(grep -h -E '(ERROR|FATAL|Exception)' "$SERVER/test-server.log" "$CLIENT/test-client.log" | grep -i -E 'psio|vazkii\.psi' || true)
+# match Psio/Psi code, log tags and resource ids, not file paths (the checkout itself is called Psio-Reborn)
+ERRORS=$(grep -h -E '(ERROR|FATAL|Exception)' "$SERVER/test-server.log" "$CLIENT/test-client.log" \
+    | grep -E 'com\.psioreborn|vazkii\.psi|\[co\.ps\.ps\.|\[ps\.ps\.|psio:|psi:' || true)
 echo "${ERRORS:-none}"
 grep -q '^RESULT PASS' "$CLIENT/psio_mp_results.txt" 2>/dev/null && [ -z "$ERRORS" ]
