@@ -10,6 +10,9 @@ import com.mojang.authlib.GameProfile;
 import com.psioreborn.psio.compat.neovitae.BloodResonatorBlockEntity;
 import com.rekindled.embers.blockentity.EmberEmitterBlockEntity;
 import hellfirepvp.astralsorcery.common.tile.TileChalice;
+import velrondevs.botania.api.BotaniaCapabilities;
+import velrondevs.botania.api.mana.ManaReceiver;
+import velrondevs.botania.common.block.block_entity.mana.ManaSpreaderBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -136,6 +139,29 @@ final class CompatTestHooks {
             AbstractBlockEntityJar tile = h.getBlockEntity(jar);
             tile.setStorageContents(TTAspects.POTENTIA, 10);
             h.assertValueEqual(tile.amount(), 10, "jar filled with potentia");
+        });
+    }
+
+    static void manaResonator(GameTestHelper h) {
+        CompatGameTests.chargesCell(h, "mana_resonator", pos -> {
+            ManaReceiver receiver = h.getLevel().getCapability(BotaniaCapabilities.MANA_RECEIVER, pos, Direction.UP);
+            h.assertTrue(receiver != null, "mana receiver capability");
+            h.assertTrue(receiver.canReceiveManaFromBursts(), "accepts bursts");
+            receiver.receiveMana(300);
+        }, 500);
+    }
+
+    /** A real Mana Spreader, bound to the pedestal, firing bursts into it. */
+    static void manaFromSpreader(GameTestHelper h) {
+        CompatGameTests.waitsForCharge(h, "mana_resonator", 1, () -> {
+            BlockPos spreaderPos = CompatGameTests.POS.north(); // inside the 3x3x3 area
+            h.setBlock(spreaderPos, BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("botania", "mana_spreader")));
+            ManaSpreaderBlockEntity spreader = h.getBlockEntity(spreaderPos);
+            ServerPlayer binder = new ServerPlayer(h.getLevel().getServer(), h.getLevel(),
+                    new GameProfile(UUID.randomUUID(), "psio-wand"), ClientInformation.createDefault());
+            h.assertTrue(spreader.bindTo(binder, ItemStack.EMPTY, h.absolutePos(CompatGameTests.POS), Direction.UP),
+                    "spreader bound to the pedestal");
+            spreader.receiveMana(1000);
         });
     }
 

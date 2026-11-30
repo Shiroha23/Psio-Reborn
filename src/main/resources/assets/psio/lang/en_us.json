@@ -63,5 +63,11 @@
   "psio.book.essentia_resonator.0": "The $(item)Potentia Inverter$(0) pulls $(thing)Potentia$(0) essentia out of essentia tubes connected to it, or out of a jar placed directly beneath it (jars only connect on top), and turns it into a great deal of PSI.",
   "psio.book.entry.essentia_resonator": "Inverting Potentia",
   "psio.book.starlight_resonator.1": "Crafted on a $(thing)Resonance Altar$(0) or better: gold ingots and a $(item)glass lens$(0) on top, $(item)marble pillars$(0) at the sides, $(item)sooty marble$(0) in the middle and bottom, $(item)aquamarine$(0) in the lower corners, and $(item)Psi dust$(0) on the four corner relays.",
-  "psio.book.essentia_resonator.1": "Crafted on the $(thing)Arcane Workbench$(0) once you know the $(item)Centrifuge$(0): iron ingots in the corners, $(item)Psi dust$(0) above and below, $(item)brass plates$(0) at the sides and a $(item)Centrifuge$(0) in the middle. Costs 20 vis and the $(thing)Ignis$(0) and $(thing)Ordo$(0) crystals."
+  "psio.book.essentia_resonator.1": "Crafted on the $(thing)Arcane Workbench$(0) once you know the $(item)Centrifuge$(0): iron ingots in the corners, $(item)Psi dust$(0) above and below, $(item)brass plates$(0) at the sides and a $(item)Centrifuge$(0) in the middle. Costs 20 vis and the $(thing)Ignis$(0) and $(thing)Ordo$(0) crystals.",
+  "block.psio.mana_resonator": "Psionic Lensing Pedestal",
+  "tooltip.psio.charger.botania_mana": "Produces psionic energy from mana.",
+  "hud.psio.mana": "Mana: %s",
+  "psio.book.mana_resonator.0": "Aim a $(item)Mana Spreader$(0) at the $(item)Psionic Lensing Pedestal$(0) and it will turn the $(thing)mana$(0) into PSI, by default 5 PSI for every 3 mana.$(br2)Place a cell on top of it to charge it; use it with an empty hand to take the cell back. A $(item)Wand of the Forest$(0) shows how much mana and PSI it holds.",
+  "psio.book.mana_resonator.1": "Crafting the Psionic Lensing Pedestal.",
+  "psio.book.entry.mana_resonator": "Psionic Lensing"
 }

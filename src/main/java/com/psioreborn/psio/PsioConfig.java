@@ -30,6 +30,7 @@ public final class PsioConfig {
     public static final Conversion STARLIGHT;
     public static final Conversion EMBER;
     public static final Conversion ESSENTIA;
+    public static final Conversion MANA;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -94,6 +95,11 @@ public final class PsioConfig {
         b.comment("Conversion scheme for Thaumaturge potentia essentia (Potentia Inverter). By default, 1 essentia = 200 PSI.")
                 .push("essentia");
         ESSENTIA = new Conversion(b, 200D);
+        b.pop();
+
+        b.comment("Conversion scheme for Botania mana (Psionic Lensing Pedestal). By default, 3 mana = 5 PSI.")
+                .push("mana");
+        MANA = new Conversion(b, 5D / 3D);
         b.pop();
 
         SPEC = b.build();

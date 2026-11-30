@@ -116,6 +116,17 @@ public final class CompatGameTests {
         });
     }
 
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void manaResonator(GameTestHelper h) {
+        // 300 mana * 5/3 = 500 PSI
+        ifLoaded(h, "botania", "mana_resonator", CompatTestHooks::manaResonator);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void manaFromSpreader(GameTestHelper h) {
+        ifLoaded(h, "botania", "mana_resonator", CompatTestHooks::manaFromSpreader);
+    }
+
     @GameTest(template = "empty")
     public static void generatorRecipesLoaded(GameTestHelper h) {
         var rm = h.getLevel().getServer().getRecipeManager();
@@ -124,6 +135,7 @@ public final class CompatGameTests {
                 {"embers", "ember_resonator", PsioGameTests.silverPresent() ? "ember_resonator" : "ember_resonator_iron"},
                 {"astralsorcery", "starlight_resonator", "starlight_resonator"},
                 {"thaumaturge", "essentia_resonator", "essentia_resonator"},
+                {"botania", "mana_resonator", "mana_resonator"},
         };
         for (String[] e : expected) {
             boolean present = ModList.get().isLoaded(e[0]) && BuiltInRegistries.BLOCK.containsKey(Psio.id(e[1]));

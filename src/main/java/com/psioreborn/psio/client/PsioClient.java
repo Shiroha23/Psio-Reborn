@@ -15,6 +15,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import vazkii.psi.api.ClientPsiAPI;
@@ -36,6 +37,15 @@ public final class PsioClient {
         modBus.addListener(PsioClient::registerScreens);
         modBus.addListener(PsioClient::registerRenderers);
         modBus.addListener(PsioClient::registerModelLoaders);
+        modBus.addListener(PsioClient::registerClientCapabilities);
+    }
+
+    /** Decided when the event fires: the common mod class may be constructed after this one. */
+    private static void registerClientCapabilities(RegisterCapabilitiesEvent event) {
+        if (PsioCompatContent.manaBlockEntity != null) {
+            // the Wand of the Forest HUD over the Psionic Lensing Pedestal (client-only capability)
+            com.psioreborn.psio.compat.botania.BotaniaClientCompat.registerCapabilities(event);
+        }
     }
 
     private static void registerModelLoaders(ModelEvent.RegisterGeometryLoaders event) {
@@ -65,6 +75,9 @@ public final class PsioClient {
         }
         if (PsioCompatContent.emberBlockEntity != null) {
             registerInWorld(event, PsioCompatContent.emberBlockEntity.get(), 0.75D, 1.15F, 0.9D, 0.05D, 1.25F);
+        }
+        if (PsioCompatContent.manaBlockEntity != null) {
+            registerInWorld(event, PsioCompatContent.manaBlockEntity.get(), 0.91125D, 1.5F, 1.025D, 0.075D, 1.25F);
         }
     }
 

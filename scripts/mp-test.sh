@@ -55,6 +55,7 @@ cat "$CLIENT/psio_mp_results.txt" 2>/dev/null || echo "no results file (client d
 echo "---- errors mentioning psio/psi ----"
 # match Psio/Psi code, log tags and resource ids, not file paths (the checkout itself is called Psio-Reborn)
 ERRORS=$(grep -h -E '(ERROR|FATAL|Exception)' "$SERVER/test-server.log" "$CLIENT/test-client.log" \
-    | grep -E 'com\.psioreborn|vazkii\.psi|\[co\.ps\.ps\.|\[ps\.ps\.|psio:|psi:' || true)
+    | grep -E 'com\.psioreborn|vazkii\.psi|\[co\.ps\.ps\.|\[ps\.ps\.|psio:|psi:' \
+    | grep -v 'Registered loaders:' || true)  # other mods' missing-loader errors list every loader, ours included
 echo "${ERRORS:-none}"
 grep -q '^RESULT PASS' "$CLIENT/psio_mp_results.txt" 2>/dev/null && [ -z "$ERRORS" ]

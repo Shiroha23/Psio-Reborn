@@ -16,6 +16,7 @@ public final class PsioStartupConfig {
     public static final ModConfigSpec.BooleanValue ENABLE_STARLIGHT_RESONATOR;
     public static final ModConfigSpec.BooleanValue ENABLE_EMBER_RESONATOR;
     public static final ModConfigSpec.BooleanValue ENABLE_ESSENTIA_RESONATOR;
+    public static final ModConfigSpec.BooleanValue ENABLE_MANA_RESONATOR;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -32,6 +33,8 @@ public final class PsioStartupConfig {
                 .define("enableEmberResonator", true);
         ENABLE_ESSENTIA_RESONATOR = b.comment("Whether to register the Potentia Inverter (needs Thaumaturge).")
                 .define("enableEssentiaResonator", true);
+        ENABLE_MANA_RESONATOR = b.comment("Whether to register the Psionic Lensing Pedestal (needs Botania Revived).")
+                .define("enableManaResonator", true);
         b.pop();
         SPEC = b.build();
     }

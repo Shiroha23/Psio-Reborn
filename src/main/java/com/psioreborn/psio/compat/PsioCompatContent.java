@@ -25,6 +25,8 @@ public final class PsioCompatContent {
     public static Supplier<? extends BlockEntityType<? extends PsiChargerBlockEntity>> starlightBlockEntity;
     @Nullable
     public static Supplier<? extends BlockEntityType<? extends PsiChargerBlockEntity>> emberBlockEntity;
+    @Nullable
+    public static Supplier<? extends BlockEntityType<? extends PsiChargerBlockEntity>> manaBlockEntity;
 
     private PsioCompatContent() {
     }

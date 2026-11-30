@@ -19,6 +19,10 @@
     {
       "id": "psio:essentia_resonator",
       "required": false
+    },
+    {
+      "id": "psio:mana_resonator",
+      "required": false
     }
   ]
 }

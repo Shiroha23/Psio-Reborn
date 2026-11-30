@@ -40,10 +40,11 @@ Each one appears only when its mod is installed:
 | Cold Light Projector | [Astral Sorcery](https://www.curseforge.com/minecraft/mc-mods/astral-sorcery) | Liquid starlight | 1 mB = 5 PSI | Pipes/buckets, or nearby chalices (crafted on the starlight altar) |
 | Psionic Induction Cage | [Embers Re-Ignited](https://www.curseforge.com/minecraft/mc-mods/embers-re-ignited) | Ember | 16 ember = 25 PSI | Ember Emitter |
 | Potentia Inverter | [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) | Potentia essentia | 1 essentia = 200 PSI | Essentia tubes, or a jar directly beneath it (crafted on the arcane workbench) |
+| Psionic Lensing Pedestal | [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) | Mana | 3 mana = 5 PSI | Mana bursts from a Mana Spreader |
 
-Pipes and hoppers can insert cells into any generator, but only take out cells that are full. The Cold Light Projector and the Psionic Induction Cage hold their cell on top and show it floating above a spinning spell circle; the other two use a GUI. Psio only talks to these mods through their APIs at runtime and ships none of their code.
+Pipes and hoppers can insert cells into any generator, but only take out cells that are full. The Cold Light Projector, the Psionic Induction Cage and the Psionic Lensing Pedestal hold their cell on top and show it floating above a spinning spell circle; the other two use a GUI. Psio only talks to these mods through their APIs at runtime and ships none of their code.
 
-The original's Botania mana pedestal is not ported, because Botania for 1.21.1 only has snapshot builds so far. `PsiChargerBlockEntity` and `GeneratorRegistrar` make a new generator a single small class.
+All six generators of the original mod are ported. The Psionic Lensing Pedestal needs Botania Revived, the community 1.21.1 port of Botania, which itself requires NeoForge 21.1.240+. Official Botania builds share the mod id `botania` but not the code, so with them the pedestal stays disabled. `PsiChargerBlockEntity` and `GeneratorRegistrar` make a new generator a single small class.
 
 ## Configuration
 

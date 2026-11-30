@@ -1,0 +1,18 @@
+{
+  "name": "psio.book.entry.mana_resonator",
+  "category": "psi:psio",
+  "icon": "psio:mana_resonator",
+  "sortnum": 14,
+  "flag": "mod:botania",
+  "pages": [
+    {
+      "type": "text",
+      "text": "psio.book.mana_resonator.0"
+    },
+    {
+      "type": "crafting",
+      "recipe": "psio:mana_resonator",
+      "text": "psio.book.mana_resonator.1"
+    }
+  ]
+}

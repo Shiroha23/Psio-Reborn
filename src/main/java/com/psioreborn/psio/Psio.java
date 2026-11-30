@@ -3,6 +3,7 @@ package com.psioreborn.psio;
 import com.mojang.logging.LogUtils;
 import com.psioreborn.psio.api.PsioCapabilities;
 import com.psioreborn.psio.compat.astral.AstralCompat;
+import com.psioreborn.psio.compat.botania.BotaniaCompat;
 import com.psioreborn.psio.compat.curios.CuriosCompat;
 import com.psioreborn.psio.compat.embers.EmbersCompat;
 import com.psioreborn.psio.compat.neovitae.NeoVitaeCompat;
@@ -51,12 +52,29 @@ public final class Psio {
         if (mods.isLoaded(ThaumaturgeCompat.MOD_ID) && PsioStartupConfig.ENABLE_ESSENTIA_RESONATOR.get()) {
             ThaumaturgeCompat.init(modBus);
         }
+        // "botania" may also be official Botania (different packages); only Botania Revived is supported
+        if (mods.isLoaded("botania") && PsioStartupConfig.ENABLE_MANA_RESONATOR.get()) {
+            if (classExists("velrondevs.botania.api.BotaniaCapabilities")) {
+                BotaniaCompat.init(modBus);
+            } else {
+                LOGGER.warn("A mod with id 'botania' is installed but it is not Botania Revived; the Psionic Lensing Pedestal is disabled.");
+            }
+        }
 
         if (ModList.get().isLoaded("curios")) {
             CuriosCompat.init();
         }
         if (ModList.get().isLoaded("theoneprobe")) {
             modBus.addListener((InterModEnqueueEvent e) -> TopCompat.sendIMC());
+        }
+    }
+
+    private static boolean classExists(String name) {
+        try {
+            Class.forName(name, false, Psio.class.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
         }
     }
 

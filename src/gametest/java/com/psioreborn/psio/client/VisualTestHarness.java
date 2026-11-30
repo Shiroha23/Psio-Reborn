@@ -103,6 +103,7 @@ public final class VisualTestHarness {
                 {"introduction", "0"}, {"cells", "0"}, {"cells", "2"}, {"cells", "4"}, {"cells", "6"},
                 {"flux_resonator", "0"}, {"draw_energy", "0"}, {"blood_resonator", "0"},
                 {"starlight_resonator", "0"}, {"ember_resonator", "0"}, {"essentia_resonator", "0"},
+                {"mana_resonator", "0"},
         };
         for (String[] page : pages) {
             steps.add(new Step(t += 15, mc -> PatchouliAPI.get().openBookEntry(
@@ -256,7 +257,7 @@ public final class VisualTestHarness {
         }
 
         // the five chargers in a row, each with a half-charged cell
-        String[] machines = {"flux_resonator", "blood_resonator", "starlight_resonator", "ember_resonator", "essentia_resonator"};
+        String[] machines = {"flux_resonator", "blood_resonator", "starlight_resonator", "ember_resonator", "essentia_resonator", "mana_resonator"};
         for (int i = 0; i < machines.length; i++) {
             Block block = block(machines[i]);
             if (block == Blocks.AIR) {
@@ -267,7 +268,8 @@ public final class VisualTestHarness {
             if (level.getBlockEntity(pos) instanceof PsiChargerBlockEntity be) {
                 ItemStack cell = new ItemStack(PsioItems.PSI_CELLS.get(CellTier.TIER_2).get());
                 PsiCell c = cell.getCapability(PsioCapabilities.PSI_CELL);
-                boolean inWorld = machines[i].equals("starlight_resonator") || machines[i].equals("ember_resonator");
+                boolean inWorld = machines[i].equals("starlight_resonator") || machines[i].equals("ember_resonator")
+                        || machines[i].equals("mana_resonator");
                 c.setCharge(inWorld ? c.getMaxCharge() / 2 : c.getMaxCharge());
                 be.getInputSlot().insertItem(0, cell, false);
             }
@@ -316,7 +318,7 @@ public final class VisualTestHarness {
     }
 
     private void openMenu(ServerPlayer player, String machine) {
-        int index = List.of("flux_resonator", "blood_resonator", "starlight_resonator", "ember_resonator", "essentia_resonator").indexOf(machine);
+        int index = List.of("flux_resonator", "blood_resonator", "starlight_resonator", "ember_resonator", "essentia_resonator", "mana_resonator").indexOf(machine);
         BlockPos pos = base.offset(-4 + index * 2, 0, 4);
         if (player.level().getBlockEntity(pos) instanceof MenuProvider provider) {
             player.openMenu(provider, pos);

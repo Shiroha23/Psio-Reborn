@@ -147,6 +147,7 @@ dependencies {
     compileOnly "curse.maven:astral-sorcery-241721:${astral_file}"
     compileOnly "curse.maven:embers-re-ignited-1579725:${embers_file}"
     compileOnly "curse.maven:thaumaturge-1628024:${thaumaturge_file}"
+    compileOnly "curse.maven:botania-revived-1725641:${botania_revived_file}"
     if (compat) {
         localRuntime "curse.maven:neovitae-1404763:${neovitae_file}"
         localRuntime "maven.modrinth:geckolib:${geckolib_version}"
@@ -156,6 +157,7 @@ dependencies {
         localRuntime "curse.maven:embers-re-ignited-1579725:${embers_file}"
         localRuntime "curse.maven:thaumaturge-1628024:${thaumaturge_file}"
         localRuntime "maven.modrinth:lithostitched:${lithostitched_version}"
+        localRuntime "curse.maven:botania-revived-1725641:${botania_revived_file}"
     }
 
     // Mekanism: switches the Flux Resonator to its Mekanism recipe (recipe data only, no code)
