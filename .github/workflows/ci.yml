@@ -1,9 +1,18 @@
 name: CI
 
+# documentation-only changes don't need a build (release.yml runs on tags and is unaffected)
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE*'
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE*'
   workflow_dispatch:
 
 permissions:
