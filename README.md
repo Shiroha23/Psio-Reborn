@@ -1,5 +1,7 @@
 # Psio Reborn
 
+English | [简体中文](README.zh-CN.md)
+
 A Minecraft **1.21.1 NeoForge** port of [Psio](https://www.curseforge.com/minecraft/mc-mods/psio) by phantamanta44, an add-on for Vazkii's [Psi](https://github.com/VazkiiMods/Psi).
 
 **Requires:** NeoForge 21.1.207+ and Psi **1.21.1-110** or newer (Psi 1.21.1-110 changed its APIs; older Psi versions are not supported).
@@ -48,7 +50,7 @@ All six generators of the original mod are ported. The Psionic Lensing Pedestal 
 
 ## Configuration
 
-- `saves/<world>/serverconfig/psio-server.toml` (synced to clients, no restart needed): cell capacities, stimulator capacity, XP conversion, Draw Energy cost/potency factors, each generator's conversion ratio/buffer/rate, whether CAD batteries cost cells to recharge, whether creative players regenerate freely, and unlock-on-join (no effect with Psi 1.21.1-109, which already unlocks every piece).
+- `saves/<world>/serverconfig/psio-server.toml` (synced to clients, no restart needed): cell capacities, stimulator capacity, XP conversion, Draw Energy cost/potency factors, each generator's conversion ratio/buffer/rate, whether CAD batteries cost cells to recharge, whether creative players regenerate freely, and unlock-on-join.
 - `config/psio-startup.toml` (restart needed, must match between server and clients): turn Trick: Draw Energy or any generator off entirely.
 
 ## Building
@@ -62,7 +64,7 @@ Requires JDK 21.
 ./gradlew runGameTestServer -PnoCompat   # same, with only Psi + Patchouli (no integration mods)
 bash scripts/mp-test.sh                  # multiplayer test: dedicated server + a client that joins it
 ./gradlew runVisualTest                  # screenshots every machine, GUI and book page to run/screenshots/psio_*.png
-                                         # (needs a world at run/saves/psio_visual_test; it is modified)
+                                         # (creates a flat world at run/saves/psio_visual_test if missing)
 ```
 
 The multiplayer test checks, over a real connection, that PSI regeneration, cell charge, the server config, an in-world charger and a Draw Energy flare all reach the client correctly; results go to `run-mp-client/psio_mp_results.txt`. Its script writes `eula.txt` for the test server, which means accepting the [Minecraft EULA](https://aka.ms/MinecraftEULA).
