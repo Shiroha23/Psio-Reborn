@@ -1,7 +1,7 @@
 package com.psioreborn.psio.api;
 
 /**
- * An item that stores PSI energy which can be drained by the player to refill their PSI bar.
+ * An item that stores Psi energy which can be drained by the player to refill their Psi bar.
  * Exposed through {@link PsioCapabilities#PSI_CELL}.
  */
 public interface PsiCell {

@@ -17,7 +17,7 @@ import com.psioreborn.psio.client.PsiFx;
 import java.util.List;
 
 /**
- * Cold Light Projector: turns liquid starlight into PSI. Besides pipes and buckets, it slowly pulls starlight from
+ * Cold Light Projector: turns liquid starlight into Psi. Besides pipes and buckets, it slowly pulls starlight from
  * nearby chalices, like the original mod. The cell sits on top of the machine.
  */
 public class StarlightResonatorBlockEntity extends FluidChargerBlockEntity {

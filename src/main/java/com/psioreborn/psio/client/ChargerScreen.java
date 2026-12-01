@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 /**
- * GUI for every menu-based charger: the spinning spell circle behind the cell slot, a PSI bar and a bar for the
+ * GUI for every menu-based charger: the spinning spell circle behind the cell slot, a Psi bar and a bar for the
  * machine's source resource (FE, EV, essentia...).
  */
 public class ChargerScreen extends AbstractContainerScreen<ChargerMenu> {

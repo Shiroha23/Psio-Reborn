@@ -17,7 +17,7 @@ import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
 /**
- * Shows the PSI buffer of Psio machines. Jade already shows FE and item slots on its own.
+ * Shows the Psi buffer of Psio machines. Jade already shows FE and item slots on its own.
  * Only loaded by Jade's annotation scan, so it never touches Jade classes when Jade is absent.
  */
 @WailaPlugin

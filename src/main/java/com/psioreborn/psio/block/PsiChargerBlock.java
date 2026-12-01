@@ -39,7 +39,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Block for every PSI charger.
+ * Block for every Psi charger.
  * <ul>
  *     <li>{@link Interaction#MENU}: right-click opens a GUI (the block entity must be a {@link MenuProvider}).</li>
  *     <li>{@link Interaction#IN_WORLD}: right-click with a cell places it on the machine, empty-handed takes it back.</li>

@@ -41,7 +41,7 @@ public final class CompatGameTests {
     static void chargesCell(GameTestHelper h, String block, Consumer<BlockPos> feed, int expectedCharge) {
         h.setBlock(POS, BuiltInRegistries.BLOCK.get(Psio.id(block)));
         BlockPos abs = h.absolutePos(POS);
-        h.assertTrue(h.getLevel().getCapability(PsioCapabilities.PSI_PROVIDER, abs, null) != null, "PSI provider");
+        h.assertTrue(h.getLevel().getCapability(PsioCapabilities.PSI_PROVIDER, abs, null) != null, "Psi provider");
         feed.accept(abs);
         PsiChargerBlockEntity be = h.getBlockEntity(POS);
         be.getInputSlot().insertItem(0, new ItemStack(PsioItems.PSI_CELLS.get(CellTier.TIER_1).get()), false);
@@ -56,25 +56,25 @@ public final class CompatGameTests {
 
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void bloodResonator(GameTestHelper h) {
-        // 100 EV * 10 = 1000 PSI
+        // 100 EV * 10 = 1000 Psi
         ifLoaded(h, "neovitae", "blood_resonator", CompatTestHooks::bloodResonator);
     }
 
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void starlightResonator(GameTestHelper h) {
-        // 100 mB * 5 = 500 PSI
+        // 100 mB * 5 = 500 Psi
         ifLoaded(h, "astralsorcery", "starlight_resonator", CompatTestHooks::starlightResonator);
     }
 
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void emberResonator(GameTestHelper h) {
-        // 160 ember * 25/16 = 250 PSI
+        // 160 ember * 25/16 = 250 Psi
         ifLoaded(h, "embers", "ember_resonator", CompatTestHooks::emberResonator);
     }
 
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void essentiaResonator(GameTestHelper h) {
-        // 5 potentia * 200 = 1000 PSI
+        // 5 potentia * 200 = 1000 Psi
         ifLoaded(h, "thaumaturge", "essentia_resonator", CompatTestHooks::essentiaResonator);
     }
 
@@ -118,7 +118,7 @@ public final class CompatGameTests {
 
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void manaResonator(GameTestHelper h) {
-        // 300 mana * 5/3 = 500 PSI
+        // 300 mana * 5/3 = 500 Psi
         ifLoaded(h, "botania", "mana_resonator", CompatTestHooks::manaResonator);
     }
 

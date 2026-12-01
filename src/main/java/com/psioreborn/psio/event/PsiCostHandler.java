@@ -21,8 +21,8 @@ import vazkii.psi.common.core.handler.PlayerDataHandler;
 import java.lang.ref.WeakReference;
 
 /**
- * The heart of Psio: PSI no longer regenerates for free. Each tick of regeneration has to be paid for with
- * charge drawn from PSI cells in the player's inventory.
+ * The heart of Psio: Psi no longer regenerates for free. Each tick of regeneration has to be paid for with
+ * charge drawn from Psi cells in the player's inventory.
  */
 @EventBusSubscriber(modid = Psio.MOD_ID)
 public final class PsiCostHandler {
@@ -51,8 +51,8 @@ public final class PsiCostHandler {
             return;
         }
         // Psi runs regeneration on both sides. Only the server can know what the cells really hold (the client's
-        // copy lags a tick behind), and it sends the new PSI value to the client every tick it changes. So the
-        // client does not predict at all; predicting from stale cells made the PSI bar overshoot and snap back.
+        // copy lags a tick behind), and it sends the new Psi value to the client every tick it changes. So the
+        // client does not predict at all; predicting from stale cells made the Psi bar overshoot and snap back.
         if (player.level().isClientSide()) {
             event.removeRegen(event.getRegenRate());
             return;
@@ -97,7 +97,7 @@ public final class PsiCostHandler {
         }
     }
 
-    /** Part of the XP a player gains from orbs is converted into PSI, as long as their PSI bar is not full. */
+    /** Part of the XP a player gains from orbs is converted into Psi, as long as their Psi bar is not full. */
     @SubscribeEvent
     public static void onXpChange(PlayerXpEvent.XpChange event) {
         Player player = event.getEntity();

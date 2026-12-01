@@ -17,7 +17,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Converts Forge Energy into PSI.
+ * Converts Forge Energy into Psi.
  */
 public class FluxResonatorBlockEntity extends PsiChargerBlockEntity implements MenuProvider {
 

@@ -23,7 +23,7 @@ public final class PsioStartupConfig {
         b.comment("Content toggles. Server and clients must use the same values.").push("content");
         ENABLE_DRAW_ENERGY = b.comment("Whether to register the \"Trick: Draw Energy\" spell piece.")
                 .define("enableTrickDrawEnergy", true);
-        ENABLE_FLUX_RESONATOR = b.comment("Whether to register the Flux Resonator (Forge Energy -> PSI).")
+        ENABLE_FLUX_RESONATOR = b.comment("Whether to register the Flux Resonator (Forge Energy -> Psi).")
                 .define("enableFluxResonator", true);
         ENABLE_BLOOD_RESONATOR = b.comment("Whether to register the Sanguine Psiogenesis Device (needs Neo Vitae).")
                 .define("enableBloodResonator", true);

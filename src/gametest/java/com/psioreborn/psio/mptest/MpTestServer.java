@@ -40,7 +40,7 @@ import vazkii.psi.common.core.handler.PlayerDataHandler;
 @EventBusSubscriber(modid = Psio.MOD_ID)
 public final class MpTestServer {
 
-    /** Starting charge of the test cell; with no other source, regenerated PSI must come out of it. */
+    /** Starting charge of the test cell; with no other source, regenerated Psi must come out of it. */
     static final int START_CHARGE = 2000;
     static final int FLARE_ENERGY = 500;
     static final int FLARE_START_PSI = 1000;
@@ -95,7 +95,7 @@ public final class MpTestServer {
         return BuiltInRegistries.BLOCK.get(Psio.id(id));
     }
 
-    /** Survival player with no PSI and one charged cell; a Flux Resonator and an in-world charger nearby. */
+    /** Survival player with no Psi and one charged cell; a Flux Resonator and an in-world charger nearby. */
     private static String setup(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         player.setGameMode(GameType.SURVIVAL);

@@ -130,11 +130,11 @@ dependencies {
     // default; pass -PnoCompat to run with none of them (e.g. to test the mod on its own).
     def compat = !project.hasProperty('noCompat')
 
-    // Curios: PSI cells in charm slots
+    // Curios: Psi cells in charm slots
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     if (compat) localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 
-    // Jade / The One Probe: PSI buffer tooltip
+    // Jade / The One Probe: Psi buffer tooltip
     compileOnly "maven.modrinth:jade:${jade_version}"
     compileOnly "mcjty.theoneprobe:theoneprobe:${top_version}"
     if (compat) {

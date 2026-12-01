@@ -13,7 +13,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 /**
- * Finds every PSI cell a player is carrying: main inventory, armour, offhand, plus any registered
+ * Finds every Psi cell a player is carrying: main inventory, armour, offhand, plus any registered
  * extra sources (e.g. Curios slots).
  */
 public final class CellInventory {
@@ -51,13 +51,13 @@ public final class CellInventory {
 
     private static int drainPriority(PsiCell cell) {
         if (cell.getMaxCharge() == Integer.MAX_VALUE && !cell.canReceiveCharge()) {
-            return 0; // Star of PSI
+            return 0; // Star of Psi
         }
         return cell.canReceiveCharge() ? 1 : 2;
     }
 
     /**
-     * Draws up to {@code amount} PSI from the player's cells.
+     * Draws up to {@code amount} Psi from the player's cells.
      *
      * @return the amount drawn
      */
@@ -73,7 +73,7 @@ public final class CellInventory {
     }
 
     /**
-     * Pushes up to {@code amount} PSI into the player's rechargeable cells.
+     * Pushes up to {@code amount} Psi into the player's rechargeable cells.
      *
      * @return the amount inserted
      */

@@ -100,7 +100,7 @@ final class CompatTestHooks {
         com.psioreborn.psio.blockentity.FluidChargerBlockEntity be = h.getBlockEntity(CompatGameTests.POS);
         h.runAfterDelay(150, () -> {
             h.assertValueEqual(be.getTank().getFluidAmount(), 0, "starlight taken from a covered chalice");
-            h.assertValueEqual(be.getPsi(), 0, "PSI made from a covered chalice");
+            h.assertValueEqual(be.getPsi(), 0, "Psi made from a covered chalice");
             h.succeed();
         });
     }

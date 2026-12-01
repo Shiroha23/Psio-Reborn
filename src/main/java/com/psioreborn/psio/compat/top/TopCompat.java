@@ -18,7 +18,7 @@ import net.neoforged.fml.InterModComms;
 import java.util.function.Function;
 
 /**
- * Shows the PSI buffer of any block exposing {@link PsioCapabilities#PSI_PROVIDER} in The One Probe.
+ * Shows the Psi buffer of any block exposing {@link PsioCapabilities#PSI_PROVIDER} in The One Probe.
  * Only class-loaded when TOP is present.
  */
 public final class TopCompat {

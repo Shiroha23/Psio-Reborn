@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Multiplayer test: starts a dedicated server (runMpServer) and a client (runMpClient) that joins it and checks
-# PSI regeneration, cell charge sync, server-config sync, an in-world charger's sync and a Draw Energy flare.
+# Psi regeneration, cell charge sync, server-config sync, an in-world charger's sync and a Draw Energy flare.
 # Results: run-mp-client/psio_mp_results.txt. Exit code 0 only if every check passed and no Psio/Psi errors were logged.
 #
 # Writing eula.txt below means accepting the Minecraft EULA (https://aka.ms/MinecraftEULA) for this test server.

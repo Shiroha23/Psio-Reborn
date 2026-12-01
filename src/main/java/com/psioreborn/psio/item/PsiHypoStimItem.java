@@ -13,7 +13,7 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 /**
- * Single-use PSI cell. A freshly crafted stimulator has no charge component and counts as full;
+ * Single-use Psi cell. A freshly crafted stimulator has no charge component and counts as full;
  * once drained it is destroyed.
  */
 public class PsiHypoStimItem extends Item {

@@ -33,7 +33,7 @@ import java.util.Map;
 /**
  * Client half of the multiplayer test. The client is started with {@code --quickPlayMultiplayer} and
  * {@code -Dpsio.mpTest=true}; once in the world it drives {@code /psiomp} and compares what it sees with the
- * server's reports: PSI regeneration and cell charge, the synced server config, an in-world charger's synced cell,
+ * server's reports: Psi regeneration and cell charge, the synced server config, an in-world charger's synced cell,
  * and a Draw Energy flare. Results go to {@code psio_mp_results.txt} in the client's game directory.
  */
 @EventBusSubscriber(modid = Psio.MOD_ID, value = Dist.CLIENT)
@@ -160,7 +160,7 @@ public final class MpTestClient {
                         "server psi " + sPsi + " + cell " + sCell + " = " + (sPsi + sCell) + " (expected " + MpTestServer.START_CHARGE + ")");
                 check(cPsi == sPsi, "regen_psi_synced", "client psi " + cPsi + ", server psi " + sPsi);
                 check(cCell == sCell, "cell_charge_synced", "client cell " + cCell + ", server cell " + sCell);
-                check(psiDrops == 0, "psi_bar_no_jumps", psiDrops + " times the client PSI went down while regenerating");
+                check(psiDrops == 0, "psi_bar_no_jumps", psiDrops + " times the client Psi went down while regenerating");
                 if (machine != null) {
                     int sMachine = Integer.parseInt(kv.get("machine"));
                     int cMachine = -1;

@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import com.psioreborn.psio.client.PsiFx;
 
 /**
- * A ball of PSI energy that homes in on a player and gives them its energy on contact.
+ * A ball of Psi energy that homes in on a player and gives them its energy on contact.
  * Purely visual on the client (sparkle particles); the server decides when it is absorbed.
  */
 public class PsiFlareEntity extends Entity {

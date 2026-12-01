@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 
 /**
- * Potentia Inverter: turns potentia essentia into PSI. It draws potentia from adjacent essentia tubes and jars
+ * Potentia Inverter: turns potentia essentia into Psi. It draws potentia from adjacent essentia tubes and jars
  * with a suction of 128, and also accepts potentia pushed into it.
  */
 public class EssentiaResonatorBlockEntity extends PsiChargerBlockEntity implements IEssentiaConduit, MenuProvider {

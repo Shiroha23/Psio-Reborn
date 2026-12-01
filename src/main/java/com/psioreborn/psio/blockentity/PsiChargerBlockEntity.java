@@ -25,17 +25,17 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * Base for every machine that turns some resource into PSI. It owns a PSI buffer, a single cell slot that
+ * Base for every machine that turns some resource into Psi. It owns a Psi buffer, a single cell slot that
  * gets charged from the buffer, and exposes the buffer to "Trick: Draw Energy".
  * <p>
  * Subclasses provide the source resource ({@link #getSourceAmount()} / {@link #getSourceCapacity()}) and turn it
- * into PSI in {@link #generate()} with {@link #convert(int)}.
+ * into Psi in {@link #generate()} with {@link #convert(int)}.
  */
 public abstract class PsiChargerBlockEntity extends BlockEntity {
 
     private static final String TAG_PSI = "Psi";
     private static final String TAG_INPUT = "Input";
-    /** Client sync of the PSI buffer is throttled to this many ticks (the cell slot syncs immediately). */
+    /** Client sync of the Psi buffer is throttled to this many ticks (the cell slot syncs immediately). */
     private static final int SYNC_INTERVAL = 10;
 
     protected final PsioConfig.Conversion conversion;
@@ -175,7 +175,7 @@ public abstract class PsiChargerBlockEntity extends BlockEntity {
     }
 
     /**
-     * Whether clients need this block entity's state (cell, PSI) for rendering. Only chargers that draw their
+     * Whether clients need this block entity's state (cell, Psi) for rendering. Only chargers that draw their
      * cell in the world do; GUI chargers get their numbers through the menu instead.
      */
     protected boolean syncsToClient() {
@@ -221,11 +221,11 @@ public abstract class PsiChargerBlockEntity extends BlockEntity {
     public void clientTick() {
     }
 
-    /** Produce PSI from the machine's source resource. */
+    /** Produce Psi from the machine's source resource. */
     protected abstract void generate();
 
     /**
-     * Converts up to {@code sourceAvailable} units of the source resource into PSI, respecting buffer space and
+     * Converts up to {@code sourceAvailable} units of the source resource into Psi, respecting buffer space and
      * the configured rate.
      *
      * @return how many source units were consumed

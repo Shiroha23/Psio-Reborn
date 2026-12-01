@@ -22,8 +22,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Supplier;
 
 /**
- * Menu shared by every GUI-based PSI charger: one cell slot, an optional extra slot (e.g. a blood orb), the player
- * inventory, and the PSI and source-resource buffers.
+ * Menu shared by every GUI-based Psi charger: one cell slot, an optional extra slot (e.g. a blood orb), the player
+ * inventory, and the Psi and source-resource buffers.
  */
 public class ChargerMenu extends AbstractContainerMenu {
 

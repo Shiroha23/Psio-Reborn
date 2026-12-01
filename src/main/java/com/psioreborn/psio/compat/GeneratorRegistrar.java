@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Registers one optional PSI generator (block, item, block entity and optionally a menu) for a mod integration.
+ * Registers one optional Psi generator (block, item, block entity and optionally a menu) for a mod integration.
  * Every integration gets its own registers, so a disabled or absent integration registers nothing at all.
  */
 public final class GeneratorRegistrar<BE extends PsiChargerBlockEntity> {

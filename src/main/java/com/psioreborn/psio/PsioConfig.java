@@ -36,33 +36,33 @@ public final class PsioConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
         b.push("general");
-        PSI_STIM_CAPACITY = b.comment("The amount of PSI energy contained in a PSI Stimulator.")
+        PSI_STIM_CAPACITY = b.comment("The amount of Psi energy contained in a Psi Stimulator.")
                 .defineInRange("psiStimCapacity", 25000, 1, Integer.MAX_VALUE);
         UNLOCK_ALL_ON_JOIN = b.comment("Whether to unlock every Psi spell piece group for players when they join.",
                         "Note: Psi 1.21.1-109 does not load its piece-group advancements, so every piece is already",
                         "unlocked and this option currently has no visible effect. It is kept for future Psi versions.")
                 .define("unlockAllOnJoin", true);
-        CREATIVE_FREE_REGEN = b.comment("Whether players in creative mode regenerate PSI normally (without cells).")
+        CREATIVE_FREE_REGEN = b.comment("Whether players in creative mode regenerate Psi normally (without cells).")
                 .define("creativeFreeRegen", true);
-        CAD_REGEN_COSTS_CELLS = b.comment("Whether recharging a CAD's battery (overflow) also draws from PSI cells.",
+        CAD_REGEN_COSTS_CELLS = b.comment("Whether recharging a CAD's battery (overflow) also draws from Psi cells.",
                         "If false, CAD batteries recharge for free, like in the original 1.12 mod.")
                 .define("cadRegenCostsCells", true);
         b.pop();
 
         b.push("psiCells");
-        CELL_T1_CAPACITY = b.comment("Capacity of the tier 1 PSI Cell.").defineInRange("tier1Capacity", 80000, 1, Integer.MAX_VALUE);
-        CELL_T2_CAPACITY = b.comment("Capacity of the tier 2 PSI-O Cell.").defineInRange("tier2Capacity", 240000, 1, Integer.MAX_VALUE);
-        CELL_T3_CAPACITY = b.comment("Capacity of the tier 3 PSI-Dyne Cell.").defineInRange("tier3Capacity", 720000, 1, Integer.MAX_VALUE);
-        CELL_T4_CAPACITY = b.comment("Capacity of the tier 4 PSI-Force Cell.").defineInRange("tier4Capacity", 2560000, 1, Integer.MAX_VALUE);
+        CELL_T1_CAPACITY = b.comment("Capacity of the tier 1 Psi Cell.").defineInRange("tier1Capacity", 80000, 1, Integer.MAX_VALUE);
+        CELL_T2_CAPACITY = b.comment("Capacity of the tier 2 Psi-O Cell.").defineInRange("tier2Capacity", 240000, 1, Integer.MAX_VALUE);
+        CELL_T3_CAPACITY = b.comment("Capacity of the tier 3 Psi-Dyne Cell.").defineInRange("tier3Capacity", 720000, 1, Integer.MAX_VALUE);
+        CELL_T4_CAPACITY = b.comment("Capacity of the tier 4 Psi-Force Cell.").defineInRange("tier4Capacity", 2560000, 1, Integer.MAX_VALUE);
         b.pop();
 
         b.push("experience");
         XP_PSI_FRACTION = b.comment(
-                        "The fraction of picked-up XP that is converted to PSI energy. Set to 0 to disable.",
-                        "If a player's PSI is full, all XP is kept as XP regardless of this setting.",
+                        "The fraction of picked-up XP that is converted to Psi energy. Set to 0 to disable.",
+                        "If a player's Psi is full, all XP is kept as XP regardless of this setting.",
                         "Careful: disabling this may lock new players out of Psi entirely!")
                 .defineInRange("xpPsiFraction", 0.75D, 0D, 1D);
-        XP_PSI_MULTIPLIER = b.comment("How much PSI energy one XP point is worth.")
+        XP_PSI_MULTIPLIER = b.comment("How much Psi energy one XP point is worth.")
                 .defineInRange("xpPsiMultiplier", 150D, 1D, Double.MAX_VALUE);
         b.pop();
 
@@ -73,31 +73,31 @@ public final class PsioConfig {
                 .defineInRange("factorCost", 52D, 1D, Double.MAX_VALUE);
         b.pop();
 
-        b.comment("Conversion scheme for Forge Energy (Flux Resonator). By default, 32 FE = 1 PSI.").push("forgeEnergy");
+        b.comment("Conversion scheme for Forge Energy (Flux Resonator). By default, 32 FE = 1 Psi.").push("forgeEnergy");
         FORGE_ENERGY = new Conversion(b, 1D / 32D);
         b.pop();
 
-        b.comment("Conversion scheme for Neo Vitae Essentia Vitae (Sanguine Psiogenesis Device). By default, 1 EV = 10 PSI.")
+        b.comment("Conversion scheme for Neo Vitae Essentia Vitae (Sanguine Psiogenesis Device). By default, 1 EV = 10 Psi.")
                 .push("lifeEssence");
         LIFE_ESSENCE = new Conversion(b, 10D);
         b.pop();
 
-        b.comment("Conversion scheme for Astral Sorcery liquid starlight (Cold Light Projector). By default, 1 mB = 5 PSI.")
+        b.comment("Conversion scheme for Astral Sorcery liquid starlight (Cold Light Projector). By default, 1 mB = 5 Psi.")
                 .push("starlight");
         STARLIGHT = new Conversion(b, 5D);
         b.pop();
 
-        b.comment("Conversion scheme for Embers ember (Psionic Induction Cage). By default, 16 ember = 25 PSI.")
+        b.comment("Conversion scheme for Embers ember (Psionic Induction Cage). By default, 16 ember = 25 Psi.")
                 .push("ember");
         EMBER = new Conversion(b, 25D / 16D);
         b.pop();
 
-        b.comment("Conversion scheme for Thaumaturge potentia essentia (Potentia Inverter). By default, 1 essentia = 200 PSI.")
+        b.comment("Conversion scheme for Thaumaturge potentia essentia (Potentia Inverter). By default, 1 essentia = 200 Psi.")
                 .push("essentia");
         ESSENTIA = new Conversion(b, 200D);
         b.pop();
 
-        b.comment("Conversion scheme for Botania mana (Psionic Lensing Pedestal). By default, 3 mana = 5 PSI.")
+        b.comment("Conversion scheme for Botania mana (Psionic Lensing Pedestal). By default, 3 mana = 5 Psi.")
                 .push("mana");
         MANA = new Conversion(b, 5D / 3D);
         b.pop();
@@ -111,15 +111,15 @@ public final class PsioConfig {
         public final ModConfigSpec.IntValue maxConversionRate;
 
         Conversion(ModConfigSpec.Builder b, double defaultRatio) {
-            ratio = b.comment("Conversion ratio from the source resource to PSI energy.")
+            ratio = b.comment("Conversion ratio from the source resource to Psi energy.")
                     .defineInRange("ratio", defaultRatio, 1e-9D, Double.MAX_VALUE);
-            psiBuffer = b.comment("Size of the device's PSI buffer.")
+            psiBuffer = b.comment("Size of the device's Psi buffer.")
                     .defineInRange("psiBuffer", 80000, 1, Integer.MAX_VALUE);
-            maxConversionRate = b.comment("Maximum PSI produced per tick.")
+            maxConversionRate = b.comment("Maximum Psi produced per tick.")
                     .defineInRange("maxConversionRate", 5000, 1, Integer.MAX_VALUE);
         }
 
-        /** Buffer size of the source resource, sized so it can fill the PSI buffer once. */
+        /** Buffer size of the source resource, sized so it can fill the Psi buffer once. */
         public int sourceBuffer() {
             return (int) Math.min(Integer.MAX_VALUE, Math.ceil(get(psiBuffer) / get(ratio)));
         }

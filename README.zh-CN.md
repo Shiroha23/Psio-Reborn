@@ -8,19 +8,19 @@ phantamanta44的[Psio](https://www.curseforge.com/minecraft/mc-mods/psio)在Mine
 
 > “把Vazkii的Psi削到底。”
 
-PSI不再自行恢复。每一点PSI回复（包括CAD电池的充能）都要从你携带的**PSI电池**中扣除电量。电池可以放在背包里，也可以放在Curios的护符栏里。可充电电池会先于一次性的刺激剂被消耗。
+Psi不再自行恢复。每一点Psi回复（包括CAD电池的充能）都要从你携带的**Psi电池**中扣除电量。电池可以放在背包里，也可以放在Curios的护符栏里。可充电电池会先于一次性的刺激剂被消耗。
 
 ## 内容
 
 | 内容 | 说明 |
 |---|---|
-| PSI电池（四级） | 可充电电池：80k / 240k / 720k / 2.56M PSI。升级电池时会保留其中已有的电量。 |
-| PSI刺激剂 | 一次性电池（25k PSI），用完即毁。 |
-| PSI之星 | 仅限创造模式的无限电池。 |
+| Psi电池（四级） | 可充电电池：80k / 240k / 720k / 2.56M Psi。升级电池时会保留其中已有的电量。 |
+| Psi刺激剂 | 一次性电池（25k Psi），用完即毁。 |
+| Psi之星 | 仅限创造模式的无限电池。 |
 | Psi玻璃 | 合成材料，带连接纹理。 |
-| 通量共振器 | 把FE转化为PSI（32 FE = 1 PSI），并给槽位里的电池充电。界面中有原版那样旋转的魔法阵。 |
-| 启动式:汲取能量 | 术式。从储存PSI的方块中抽取PSI，化作光球飞向施术者。 |
-| 经验转化 | PSI条未满时，拾取的经验球有75%会转化为PSI（其他来源的经验不受影响）。 |
+| 通量共振器 | 把FE转化为Psi（32 FE = 1 Psi），并给槽位里的电池充电。界面中有原版那样旋转的魔法阵。 |
+| 启动式:汲取能量 | 术式。从储存Psi的方块中抽取Psi，化作光球飞向施术者。 |
+| 经验转化 | Psi条未满时，拾取的经验球有75%会转化为Psi（其他来源的经验不受影响）。 |
 | 进服解锁 | 玩家进入服务器时解锁Psi的全部术式组（可配置）。 |
 
 没有模组提供银锭时，使用银锭的配方会改用铁锭。安装了通用机械（Mekanism）时，通量共振器改用通用机械的配方。
@@ -28,7 +28,7 @@ PSI不再自行恢复。每一点PSI回复（包括CAD电池的充能）都要�
 ### 联动
 
 - **Curios**（可选）：电池可以放进护符栏，并且照样为回复供能。
-- **Jade** / **The One Probe**（可选）：显示Psio机器中储存的PSI。
+- **Jade** / **The One Probe**（可选）：显示Psio机器中储存的Psi。
 - **Patchouli**：在Psi百科全书中加入「Psio」分类（英文与简体中文）。
 - **JEI**：配方会自动显示。
 
@@ -38,11 +38,11 @@ PSI不再自行恢复。每一点PSI回复（包括CAD电池的充能）都要�
 
 | 发电机 | 模组 | 能源 | 默认换算 | 供能方式 |
 |---|---|---|---|---|
-| 血源Psi发生器 | [Neo Vitae](https://www.curseforge.com/minecraft/mc-mods/neovitae) | 生命源质 | 1 EV = 10 PSI | 管道或桶，或在宝珠槽中放入已绑定的生命宝珠 |
-| 冷光投射器 | [星辉魔法](https://www.curseforge.com/minecraft/mc-mods/astral-sorcery) | 星能液 | 1 mB = 5 PSI | 管道或桶，或16格内视线无遮挡的纳星圣杯（在共振工作台上合成） |
-| Psi感应笼 | [余烬：重燃](https://www.curseforge.com/minecraft/mc-mods/embers-re-ignited) | 余烬能量 | 16余烬能量 = 25 PSI | 余烬能量发射器 |
-| 能量源质逆变器 | [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) | 能量源质 | 1源质 = 200 PSI | 源质管道，或正下方的源质罐子（在奥术工作台上合成） |
-| Psi透镜基座 | [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) | 魔力 | 3魔力 = 5 PSI | 魔力发射器发出的魔力脉冲 |
+| 血源Psi发生器 | [Neo Vitae](https://www.curseforge.com/minecraft/mc-mods/neovitae) | 生命源质 | 1 EV = 10 Psi | 管道或桶，或在宝珠槽中放入已绑定的生命宝珠 |
+| 冷光投射器 | [星辉魔法](https://www.curseforge.com/minecraft/mc-mods/astral-sorcery) | 星能液 | 1 mB = 5 Psi | 管道或桶，或16格内视线无遮挡的纳星圣杯（在共振工作台上合成） |
+| Psi感应笼 | [余烬：重燃](https://www.curseforge.com/minecraft/mc-mods/embers-re-ignited) | 余烬能量 | 16余烬能量 = 25 Psi | 余烬能量发射器 |
+| 能量源质逆变器 | [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) | 能量源质 | 1源质 = 200 Psi | 源质管道，或正下方的源质罐子（在奥术工作台上合成） |
+| Psi透镜基座 | [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) | 魔力 | 3魔力 = 5 Psi | 魔力发射器发出的魔力脉冲 |
 
 管道和漏斗可以向任何发电机放入电池，但只会取出已充满的电池。冷光投射器、Psi感应笼和Psi透镜基座把电池放在顶上，悬浮在旋转的魔法阵上方；另外两台使用界面。Psio只在运行时通过这些模组的接口与之交互，不包含它们的任何代码。
 
@@ -67,7 +67,7 @@ bash scripts/mp-test.sh                  # 联机测试：专用服务端，加�
                                          # （没有run/saves/psio_visual_test时会自动新建一个平坦世界）
 ```
 
-联机测试通过真实的网络连接，检查PSI回复、电池电量、服务端配置、放置型充电机和汲取能量光球能否正确同步到客户端，结果写入`run-mp-client/psio_mp_results.txt`。它的脚本会为测试服务端写入`eula.txt`，这表示同意[Minecraft最终用户许可协议](https://aka.ms/MinecraftEULA)。
+联机测试通过真实的网络连接，检查Psi回复、电池电量、服务端配置、放置型充电机和汲取能量光球能否正确同步到客户端，结果写入`run-mp-client/psio_mp_results.txt`。它的脚本会为测试服务端写入`eula.txt`，这表示同意[Minecraft最终用户许可协议](https://aka.ms/MinecraftEULA)。
 
 测试代码放在单独的源码目录`src/gametest`（GameTest、测试场地和截图脚本）。开发运行时会加载它，正式jar只包含`src/main`。
 

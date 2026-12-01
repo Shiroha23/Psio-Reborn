@@ -12,7 +12,7 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 /**
- * "Star of PSI": a creative-only cell with infinite charge.
+ * "Star of Psi": a creative-only cell with infinite charge.
  */
 public class CreativeCellItem extends Item {
 

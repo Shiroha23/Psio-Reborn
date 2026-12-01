@@ -55,7 +55,7 @@ public final class PsioGameTests {
 
     private static PsiCell cell(GameTestHelper h, ItemStack stack) {
         PsiCell cell = stack.getCapability(PsioCapabilities.PSI_CELL);
-        h.assertTrue(cell != null, "no PSI cell capability on " + stack);
+        h.assertTrue(cell != null, "no Psi cell capability on " + stack);
         return cell;
     }
 
@@ -132,7 +132,7 @@ public final class PsioGameTests {
         int regen = event.getPlayerRegen();
         h.assertTrue(regen > 0, "player should regenerate when carrying a charged cell");
         h.assertValueEqual(cell(h, player.getInventory().getItem(0)).getStoredCharge(), 1000 - regen,
-                "cell must pay for exactly the regenerated PSI");
+                "cell must pay for exactly the regenerated Psi");
         h.succeed();
     }
 
@@ -215,7 +215,7 @@ public final class PsioGameTests {
 
         h.succeedWhen(() -> {
             int charge = cell(h, be.getInputSlot().getStackInSlot(0)).getStoredCharge();
-            h.assertValueEqual(charge, 1000, "cell charge (32 FE = 1 PSI)");
+            h.assertValueEqual(charge, 1000, "cell charge (32 FE = 1 Psi)");
             h.assertValueEqual(energy.getEnergyStored(), 0, "FE consumed");
         });
     }
@@ -234,7 +234,7 @@ public final class PsioGameTests {
         h.succeedWhen(() -> {
             PsiProvider provider = h.getLevel().getCapability(PsioCapabilities.PSI_PROVIDER, abs, null);
             h.assertTrue(provider != null, "psi provider capability");
-            h.assertValueEqual(provider.getPsiEnergy(), 500, "buffered PSI");
+            h.assertValueEqual(provider.getPsiEnergy(), 500, "buffered Psi");
             h.assertValueEqual(provider.extractPsiEnergy(200, false), 200, "extracted");
             h.assertValueEqual(provider.getPsiEnergy(), 300, "left");
         });
@@ -350,8 +350,8 @@ public final class PsioGameTests {
         player.takeXpDelay = 0;
         orb.playerTouch(player);
 
-        // 10 XP * 0.75 * 150 = 1125 PSI, costing floor(1125 / 150) = 7 XP
-        h.assertValueEqual(data.availablePsi, 1125, "PSI gained from orb");
+        // 10 XP * 0.75 * 150 = 1125 Psi, costing floor(1125 / 150) = 7 XP
+        h.assertValueEqual(data.availablePsi, 1125, "Psi gained from orb");
         h.assertValueEqual(player.totalExperience - xpBefore, 3, "XP kept from orb");
         h.succeed();
     }
@@ -363,7 +363,7 @@ public final class PsioGameTests {
         data.availablePsi = 0;
         int xpBefore = player.totalExperience;
         player.giveExperiencePoints(10);
-        h.assertValueEqual(data.availablePsi, 0, "no PSI from non-orb XP");
+        h.assertValueEqual(data.availablePsi, 0, "no Psi from non-orb XP");
         h.assertValueEqual(player.totalExperience - xpBefore, 10, "all XP kept");
         h.succeed();
     }

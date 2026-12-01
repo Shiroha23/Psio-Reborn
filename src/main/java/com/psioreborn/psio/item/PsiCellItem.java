@@ -12,7 +12,7 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 /**
- * Rechargeable PSI cell. Its charge is stored in the {@code psio:charge} data component.
+ * Rechargeable Psi cell. Its charge is stored in the {@code psio:charge} data component.
  */
 public class PsiCellItem extends Item {
 

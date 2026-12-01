@@ -1,7 +1,7 @@
 package com.psioreborn.psio.api;
 
 /**
- * A block that holds PSI energy which can be pulled out by "Trick: Draw Energy".
+ * A block that holds Psi energy which can be pulled out by "Trick: Draw Energy".
  * Exposed through {@link PsioCapabilities#PSI_PROVIDER}.
  */
 public interface PsiProvider {
@@ -13,7 +13,7 @@ public interface PsiProvider {
     int extractPsiEnergy(int amount, boolean simulate);
 
     /**
-     * Puts PSI back into the block, e.g. what a Draw Energy flare could not deliver.
+     * Puts Psi back into the block, e.g. what a Draw Energy flare could not deliver.
      *
      * @return the amount accepted
      */

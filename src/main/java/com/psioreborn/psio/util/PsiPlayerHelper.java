@@ -22,7 +22,7 @@ public final class PsiPlayerHelper {
     }
 
     /**
-     * Adds PSI directly to the player's bar (server side) and syncs it to the client.
+     * Adds Psi directly to the player's bar (server side) and syncs it to the client.
      *
      * @return the amount actually added
      */

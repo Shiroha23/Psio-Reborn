@@ -26,8 +26,8 @@ import vazkii.psi.api.spell.param.ParamVector;
 import vazkii.psi.api.spell.piece.PieceTrick;
 
 /**
- * Trick: Draw Energy — pulls PSI out of a PSI-storing block (e.g. a Flux Resonator) and sends it to the caster
- * as a homing flare, which refills their PSI bar and then their cells.
+ * Trick: Draw Energy — pulls Psi out of a Psi-storing block (e.g. a Flux Resonator) and sends it to the caster
+ * as a homing flare, which refills their Psi bar and then their cells.
  */
 public class PieceTrickDrawEnergy extends PieceTrick {
 

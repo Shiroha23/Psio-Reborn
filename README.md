@@ -8,19 +8,19 @@ A Minecraft **1.21.1 NeoForge** port of [Psio](https://www.curseforge.com/minecr
 
 > "Nerfs Vazkii's Psi into the ground."
 
-PSI no longer regenerates by itself. Every point of PSI regeneration, including recharging a CAD's battery, is paid for with charge drawn from **PSI cells** carried in your inventory (or in Curios charm slots). Rechargeable cells are used before single-use stimulators.
+Psi no longer regenerates by itself. Every point of Psi regeneration, including recharging a CAD's battery, is paid for with charge drawn from **Psi cells** carried in your inventory (or in Curios charm slots). Rechargeable cells are used before single-use stimulators.
 
 ## Features
 
 | Content | Description |
 |---|---|
-| PSI Cell (4 tiers) | Rechargeable cells: 80k / 240k / 720k / 2.56M PSI. Upgrading a cell keeps its stored charge. |
-| PSI Stimulator | Single-use cell (25k PSI). Destroyed when empty. |
-| Star of PSI | Creative-only infinite cell. |
+| Psi Cell (4 tiers) | Rechargeable cells: 80k / 240k / 720k / 2.56M Psi. Upgrading a cell keeps its stored charge. |
+| Psi Stimulator | Single-use cell (25k Psi). Destroyed when empty. |
+| Star of Psi | Creative-only infinite cell. |
 | Psi Glass | Crafting material, with connected textures. |
-| Flux Resonator | Turns Forge Energy into PSI (32 FE = 1 PSI) and charges the cell in its slot. Its GUI shows the spinning spell circle of the original. |
-| Trick: Draw Energy | Spell piece. Pulls PSI out of a PSI-storing block and sends it to the caster as a homing flare. |
-| XP conversion | 75% of XP from picked-up orbs is turned into PSI while your PSI bar is not full (other XP sources are left alone). |
+| Flux Resonator | Turns Forge Energy into Psi (32 FE = 1 Psi) and charges the cell in its slot. Its GUI shows the spinning spell circle of the original. |
+| Trick: Draw Energy | Spell piece. Pulls Psi out of a Psi-storing block and sends it to the caster as a homing flare. |
+| XP conversion | 75% of XP from picked-up orbs is turned into Psi while your Psi bar is not full (other XP sources are left alone). |
 | Unlock on join | All Psi spell piece groups are unlocked when a player joins (configurable). |
 
 Silver recipes fall back to iron when no mod provides silver ingots. If Mekanism is installed, the Flux Resonator uses a Mekanism recipe.
@@ -28,7 +28,7 @@ Silver recipes fall back to iron when no mod provides silver ingots. If Mekanism
 ### Integrations
 
 - **Curios** (optional): cells can go in the `charm` slot and still power regeneration.
-- **Jade** / **The One Probe** (optional): show the PSI buffer of Psio machines.
+- **Jade** / **The One Probe** (optional): show the Psi buffer of Psio machines.
 - **Patchouli**: a "Psio" category is added to Psi's Encyclopaedia Psionica (English and Simplified Chinese).
 - **JEI**: recipes show up automatically.
 
@@ -38,11 +38,11 @@ Each one appears only when its mod is installed:
 
 | Generator | Mod | Source | Default rate | How it is fed |
 |---|---|---|---|---|
-| Sanguine Psiogenesis Device | [Neo Vitae](https://www.curseforge.com/minecraft/mc-mods/neovitae) | Essentia Vitae | 1 EV = 10 PSI | Pipes/buckets, or a bound Orb of Vitae in its orb slot |
-| Cold Light Projector | [Astral Sorcery](https://www.curseforge.com/minecraft/mc-mods/astral-sorcery) | Liquid starlight | 1 mB = 5 PSI | Pipes/buckets, or nearby chalices (crafted on the starlight altar) |
-| Psionic Induction Cage | [Embers Re-Ignited](https://www.curseforge.com/minecraft/mc-mods/embers-re-ignited) | Ember | 16 ember = 25 PSI | Ember Emitter |
-| Potentia Inverter | [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) | Potentia essentia | 1 essentia = 200 PSI | Essentia tubes, or a jar directly beneath it (crafted on the arcane workbench) |
-| Psionic Lensing Pedestal | [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) | Mana | 3 mana = 5 PSI | Mana bursts from a Mana Spreader |
+| Sanguine Psiogenesis Device | [Neo Vitae](https://www.curseforge.com/minecraft/mc-mods/neovitae) | Essentia Vitae | 1 EV = 10 Psi | Pipes/buckets, or a bound Orb of Vitae in its orb slot |
+| Cold Light Projector | [Astral Sorcery](https://www.curseforge.com/minecraft/mc-mods/astral-sorcery) | Liquid starlight | 1 mB = 5 Psi | Pipes/buckets, or nearby chalices (crafted on the starlight altar) |
+| Psionic Induction Cage | [Embers Re-Ignited](https://www.curseforge.com/minecraft/mc-mods/embers-re-ignited) | Ember | 16 ember = 25 Psi | Ember Emitter |
+| Potentia Inverter | [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) | Potentia essentia | 1 essentia = 200 Psi | Essentia tubes, or a jar directly beneath it (crafted on the arcane workbench) |
+| Psionic Lensing Pedestal | [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) | Mana | 3 mana = 5 Psi | Mana bursts from a Mana Spreader |
 
 Pipes and hoppers can insert cells into any generator, but only take out cells that are full. The Cold Light Projector, the Psionic Induction Cage and the Psionic Lensing Pedestal hold their cell on top and show it floating above a spinning spell circle; the other two use a GUI. Psio only talks to these mods through their APIs at runtime and ships none of their code.
 
@@ -67,7 +67,7 @@ bash scripts/mp-test.sh                  # multiplayer test: dedicated server + 
                                          # (creates a flat world at run/saves/psio_visual_test if missing)
 ```
 
-The multiplayer test checks, over a real connection, that PSI regeneration, cell charge, the server config, an in-world charger and a Draw Energy flare all reach the client correctly; results go to `run-mp-client/psio_mp_results.txt`. Its script writes `eula.txt` for the test server, which means accepting the [Minecraft EULA](https://aka.ms/MinecraftEULA).
+The multiplayer test checks, over a real connection, that Psi regeneration, cell charge, the server config, an in-world charger and a Draw Energy flare all reach the client correctly; results go to `run-mp-client/psio_mp_results.txt`. Its script writes `eula.txt` for the test server, which means accepting the [Minecraft EULA](https://aka.ms/MinecraftEULA).
 
 Tests live in their own source set, `src/gametest` (GameTests, their structures and the visual-test harness). Dev runs load it; the released jar only contains `src/main`.
 

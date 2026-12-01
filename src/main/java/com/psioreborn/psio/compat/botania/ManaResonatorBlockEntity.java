@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import velrondevs.botania.api.mana.ManaReceiver;
 
 /**
- * Psionic Lensing Pedestal: turns Botania mana into PSI. Mana arrives as bursts from a Mana Spreader aimed at it.
+ * Psionic Lensing Pedestal: turns Botania mana into Psi. Mana arrives as bursts from a Mana Spreader aimed at it.
  * The cell sits on top of the pedestal.
  */
 public class ManaResonatorBlockEntity extends PsiChargerBlockEntity implements ManaReceiver {

@@ -1,6 +1,6 @@
 # Psio Reborn
 
-1.21.1 NeoForge port of phantamanta44's Psio (a Psi addon): PSI regen drains carried PSI cells. Mod id `psio`, package `com.psioreborn.psio`.
+1.21.1 NeoForge port of phantamanta44's Psio (a Psi addon): Psi regen drains carried Psi cells. Mod id `psio`, package `com.psioreborn.psio`.
 
 ## Build and test
 - JDK 21 (set JAVA_HOME). Dev NeoForge is `neo_version` in gradle.properties; mods.toml declares `[21.1.207,)`.

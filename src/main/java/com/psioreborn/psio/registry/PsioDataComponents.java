@@ -13,7 +13,7 @@ public final class PsioDataComponents {
     public static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Psio.MOD_ID);
 
-    /** Stored PSI energy of a cell. */
+    /** Stored Psi energy of a cell. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHARGE =
             COMPONENTS.registerComponentType("charge", b -> b
                     .persistent(ExtraCodecs.NON_NEGATIVE_INT)

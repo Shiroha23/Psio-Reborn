@@ -6,13 +6,13 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import top.theillusivec4.curios.api.CuriosApi;
 
 /**
- * Lets cells worn in Curios slots power PSI regeneration. Only class-loaded when Curios is present.
+ * Lets cells worn in Curios slots power Psi regeneration. Only class-loaded when Curios is present.
  * Which items fit which slot is data-driven: see {@code data/curios/tags/item/charm.json}.
  */
 public final class CuriosCompat {
 
     public static void init() {
-        Psio.LOGGER.info("Curios found, enabling PSI cells in curio slots.");
+        Psio.LOGGER.info("Curios found, enabling Psi cells in curio slots.");
         CellInventory.registerSource((player, collector) ->
                 CuriosApi.getCuriosInventory(player).ifPresent(handler -> {
                     IItemHandlerModifiable equipped = handler.getEquippedCurios();

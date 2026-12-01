@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.psioreborn.psio.client.PsiFx;
 
 /**
- * Psionic Induction Cage: turns ember into PSI. Ember arrives as packets from an Ember Emitter (or anything else
+ * Psionic Induction Cage: turns ember into Psi. Ember arrives as packets from an Ember Emitter (or anything else
  * that pushes into the ember capability). The cell sits inside the cage.
  */
 public class EmberResonatorBlockEntity extends PsiChargerBlockEntity implements IEmberPacketReceiver {

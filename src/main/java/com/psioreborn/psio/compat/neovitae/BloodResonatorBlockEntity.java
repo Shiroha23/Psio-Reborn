@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Sanguine Psiogenesis Device: turns Essentia Vitae (Neo Vitae's life essence) into PSI. It takes the fluid from
+ * Sanguine Psiogenesis Device: turns Essentia Vitae (Neo Vitae's life essence) into Psi. It takes the fluid from
  * pipes or buckets, and a bound blood orb in its orb slot syphons EV straight from the owner's soul network.
  */
 public class BloodResonatorBlockEntity extends FluidChargerBlockEntity implements MenuProvider {
