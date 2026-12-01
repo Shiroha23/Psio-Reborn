@@ -29,7 +29,7 @@ Silver recipes fall back to iron when no mod provides silver ingots. If Mekanism
 
 - **Curios** (optional): cells can go in the `charm` slot and still power regeneration.
 - **Jade** / **The One Probe** (optional): show the Psi buffer of Psio machines.
-- **Patchouli**: a "Psio" category is added to Psi's Encyclopaedia Psionica (English and Simplified Chinese).
+- **Patchouli**: a "Psio Reborn" category is added to Psi's Encyclopaedia Psionica (English and Simplified Chinese).
 - **JEI**: recipes show up automatically.
 
 ### Magic-mod generators

@@ -29,7 +29,7 @@ Psi不再自行恢复。每一点Psi回复（包括CAD电池的充能）都要�
 
 - **Curios**（可选）：电池可以放进护符栏，并且照样为回复供能。
 - **Jade** / **The One Probe**（可选）：显示Psio机器中储存的Psi。
-- **Patchouli**：在Psi百科全书中加入「Psio」分类（英文与简体中文）。
+- **Patchouli**：在Psi百科全书中加入「Psio Reborn」分类（英文与简体中文）。
 - **JEI**：配方会自动显示。
 
 ### 魔法模组发电机
