@@ -24,9 +24,4 @@
 - release.yml checks tag == mod_version, builds, tests and publishes the GitHub Release. CI skips docs-only pushes.
 
 ## Working rules
-- Ask before pushing, tagging or publishing, unless the user's current message says to.
-- Before calling work done: check translations, visuals and book pages (runVisualTest), and verify CI artifacts, not just the green check.
-- Don't state an unverified cause as fact.
-- For compatibility issues with other mods, test with them temporarily; commit only the fix and a neutral test, no build options or docs for that mod.
-- Propose a new session for each new, independent task.
-- Keep README.md and README.zh-CN.md in sync.
+- Before calling work done: check translations, visuals and book pages (runVisualTest).
