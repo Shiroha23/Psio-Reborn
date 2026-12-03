@@ -17,7 +17,7 @@
 - Each generator is gated in `Psio` by ModList or class check. Botania Revived is detected by class `velrondevs.botania.api.BotaniaCapabilities` (official Botania shares the modid). New generators go through `PsiChargerBlockEntity` + `GeneratorRegistrar`.
 - Balance in SERVER config `psio-server.toml`; content toggles in STARTUP config `psio-startup.toml`.
 - Book entries: `assets/psi/patchouli_books/encyclopaedia_psionica`, en_us and zh_cn; generator pages use Patchouli `mod:` flags.
-- zh_cn: Psi official terms (Psi能量, 启动式:xxx with ASCII colon, 施术者, 强度, 术式); no spaces between CJK and Latin.
+- zh_cn: Psi official terms (Psi能量, 启动式:xxx with ASCII colon, 施术者, 强度, 术式); no spaces between CJK and Latin in lang files; Chinese docs (README.zh-CN.md, release notes) do put a space between them.
 
 ## Releases
 - Bump `mod_version`, write `docs/release-notes/v<ver>.md`, commit, push main, then `git tag -a v<ver>` and push the tag.
